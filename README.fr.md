@@ -99,7 +99,11 @@ Sunloop reconnaît ces contrôleurs par leur nom — vous pouvez en brancher plu
 | **Novation Launchpad** (Mini / X / Pro MK3) | Sunloop le met tout seul en mode Programmeur. Colonne de droite = choix de la piste. Les anciens MK1/MK2 ne sont pas pris en charge. |
 | **Akai APC mini** (MK1 / MK2) | Boutons de scène = choix de la piste. Les LED du MK1 sont seulement vertes/rouges/jaunes : les couleurs sont approchées. |
 | **Akai MPK mini** (8 pads) | Ses pads jouent la piste choisie ; le clavier et les molettes fonctionnent normalement. |
-| **Générique 8×8** | À ajouter à la main dans **MIDI → Contrôleurs de pads**, puis à calibrer. |
+| **Novation Launchpad MK2** | Laissez-le en disposition Session. Colonne de droite = choix de la piste. |
+| **Novation Launchpad / S / Mini** (MK1, MK2) | Boutons de droite = choix de la piste. LED rouges/vertes/ambre seulement : couleurs approchées. |
+| **Ableton Push 1 / 2** | 64 pads en grille, sans LED ni boutons de piste (choisissez la piste à l'écran). Utilisez le port « Live ». |
+| **Akai MPD218 / MPD226 · LPD8 · Arturia BeatStep · MiniLab · Korg nanoPAD2** | Pads seulement : ils jouent la piste choisie ; clavier, molettes et potentiomètres fonctionnent normalement. Si vos pads envoient d'autres notes, calibrez en appuyant sur le premier pad. |
+| **Générique 8×8 / 16 pads** | À ajouter à la main dans **MIDI → Contrôleurs de pads**, puis à calibrer. |
 
 La répartition ci-dessous est la même sur tous les contrôleurs à grille.
 

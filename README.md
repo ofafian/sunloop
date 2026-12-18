@@ -99,7 +99,11 @@ Sunloop recognises these controllers by name — you can plug several at once �
 | **Novation Launchpad** (Mini / X / Pro MK3) | Sunloop switches it to Programmer mode by itself. Right column = track select. Older MK1/MK2 are not supported. |
 | **Akai APC mini** (MK1 / MK2) | Scene buttons = track select. MK1 LEDs are only green/red/yellow, so colours are approximated. |
 | **Akai MPK mini** (8 pads) | Its pads play the chosen track; keys and wheels keep working normally. |
-| **Generic 8×8** | Add it by hand in **MIDI → Pad controllers** and calibrate it. |
+| **Novation Launchpad MK2** | Leave it in Session layout. Right column = track select. |
+| **Novation Launchpad / S / Mini** (MK1, MK2) | Right buttons = track select. LEDs are red/green/amber only, so colours are approximated. |
+| **Ableton Push 1 / 2** | 64 pads as the grid, no LEDs or track buttons (choose the track on screen). Use the “Live” port. |
+| **Akai MPD218 / MPD226 · LPD8 · Arturia BeatStep · MiniLab · Korg nanoPAD2** | Pad-only: the pads play the chosen track; keys, wheels and knobs keep working normally. If your pads send other notes, calibrate by pressing the first pad. |
+| **Generic 8×8 / 16 pads** | Add it by hand in **MIDI → Pad controllers** and calibrate it. |
 
 The layout below is the same on all grid controllers.
 
