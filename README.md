@@ -1,33 +1,129 @@
-# Sunloop · aplicación de escritorio (Windows y Mac)
+<p align="center"><img src="docs/img/icono.png" width="140" alt="Sunloop"></p>
 
-Sunloop es la página `index.html` dentro de una ventana propia (Electron). El MIDI funciona sin pedir permisos.
-Para cambiar algo de Sunloop, sustituye `index.html` por la versión nueva y vuelve a compilar.
+<h1 align="center">Sunloop</h1>
+<p align="center"><b>Looper, secuenciador y arpegiador MIDI multidispositivo</b><br>
+Graba con tu teclado, toca con tus pads y haz sonar tus cajas de ritmos y sintetizadores, todo en un bucle.</p>
 
-## Probarla sin instalar nada más que Node.js
-    npm install
-    npm start
+![Sunloop](docs/img/01-estudio.png)
 
-## Compilar en tu ordenador (cada sistema compila su versión)
-En **Windows** (genera el instalador y una versión portátil en `dist/`):
+## Qué es
 
-    npm install
-    npm run dist:win
+Sunloop es una aplicación de escritorio (Windows y Mac) para crear música en bucle con aparatos MIDI:
 
-En **Mac** (genera el `.dmg` para Intel y Apple Silicon en `dist/`):
+- **8 pistas**, cada una con su propia **entrada y salida** (dispositivo y canal MIDI). Puedes grabar desde varios aparatos a la vez, cada uno en su pista.
+- **Pistas de notas** (sintetizadores, teclados) y **pistas de pasos** (cajas de ritmos y samplers como la Behringer RD-8 o la Novation Circuit Rhythm).
+- **Grabación normal u overdub** por pista, con cuantización al grabar o después.
+- **Arpegiador** con los patrones clásicos de los sintetizadores de los 80.
+- **Bucle libre**: grabas sin decidir cuántos compases y, cuando quieras, pulsas «Fin de bucle» para fijar la longitud sin parar nada.
+- **Notas polifónicas** y **controladores (CC)** grabados y guardados.
+- **Controlador de pads**: soporte para el midiplus SmartPAD, con un color por pista.
+- Todo se guarda automáticamente en tu ordenador.
 
-    npm install
-    npm run dist:mac
+## Instalar
 
-Necesitas Node.js 20 o superior (https://nodejs.org).
+Descarga la última versión desde la pestaña **Actions** del repositorio (apartado *Artifacts* de la última compilación):
 
-## Compilar las dos a la vez con GitHub (opcional)
-1. Sube esta carpeta a un repositorio de GitHub.
-2. En la pestaña Actions elige «Compilar Sunloop» y pulsa Run workflow.
-3. Al terminar, descarga los instaladores desde «Artifacts».
+| Sistema | Archivo | Cómo instalarlo |
+|---|---|---|
+| **Windows** | `Sunloop Setup … .exe` (instalador) o `Sunloop … .exe` (portátil, no necesita instalación) | Doble clic. Si aparece el aviso azul de SmartScreen, pulsa **Más información → Ejecutar de todas formas**. |
+| **Mac** | `Sunloop … .dmg` | Ábrelo y arrastra Sunloop a Aplicaciones. La primera vez: clic derecho sobre la app → **Abrir** (la app aún no está firmada por Apple). |
 
-## Avisos de seguridad la primera vez
-Sin firma de desarrollador, Windows muestra «SmartScreen» (Más información, Ejecutar de todas formas) y el Mac
-«desarrollador no identificado» (clic derecho sobre la app, Abrir).
+Conecta tus aparatos MIDI **antes** de abrir Sunloop. Los permisos de MIDI ya vienen concedidos.
 
-## Icono
-`build/icon.svg` es el original; `icon.png`, `icon.ico` e `icon.icns` están generados a partir de él.
+## Primeros pasos
+
+### 1. Conecta tus aparatos
+Pulsa **MIDI** (arriba a la derecha) para ver las entradas y salidas detectadas. Si quieres que una caja de ritmos o un sampler vaya a tempo, activa **Enviar reloj + Start/Stop** en su salida y pon el aparato en sincronía MIDI externa.
+
+![Dispositivos MIDI](docs/img/08-midi.png)
+
+### 2. Elige entrada y salida de cada pista
+Selecciona una pista y abre **Entrada y salida**. Con **Aprender**, toca una nota en tu teclado y Sunloop asigna su dispositivo y canal. Con **Prueba** envías una nota a la salida para comprobar que suena.
+
+![Entrada y salida](docs/img/05-entrada-salida.png)
+
+### 3. Graba
+Pulsa el círculo rojo de una pista y toca. Se graba de forma continua y el bucle sigue sonando.
+
+- **Reemplazar / Superponer** (abajo a la derecha): la grabación borra lo que había o se añade encima. La etiqueta **REC** u **OVR** de cada pista te recuerda el modo.
+- **Bucle libre**: empieza a grabar sin elegir compases. Cuando termines una vuelta, pulsa **Fin de bucle** (o la tecla **E**) y el compás actual pasa a ser el último, sin parar la grabación ni la reproducción.
+- **Compases fijos**: elige 1, 2, 4 u 8 compases en el menú de longitud, o ajústalos con −, +, ×2.
+- **Cuantización**: en **Grabación** eliges la rejilla (1/4, 1/8, 1/16…) o la dejas libre y cuantizas después desde el editor.
+
+### 4. Edita las notas
+Cada pista de notas tiene un piano roll para dibujar, mover y borrar notas, con zoom y edición de velocidad y CC.
+
+![Notas](docs/img/02-notas.png)
+
+Con **Pantalla completa** (o doble clic en la pista) se abre el editor a toda pantalla:
+
+![Editor a pantalla completa](docs/img/06-editor-completo.png)
+
+### 5. Cajas de ritmos y samplers
+Las pistas de **pasos** funcionan como una caja de ritmos de 16 o 32 pasos con varios carriles. Elige el mapa de tu aparato (RD-8, TR-808/909, Circuit Rhythm…) y dibuja los pasos, o toca tus pads y se graban solos.
+
+![Pasos](docs/img/03-pasos.png)
+
+### 6. Arpegiador
+En la pestaña **Arpegiador** de una pista de notas hay estilos clásicos y patrones, con tempo, octavas y puerta ajustables. Con el arpegiador activo (etiqueta **ARP** en la pista), lo que tocas se arpegia y eso es lo que se graba. Para grabar acordes tal cual, déjalo apagado.
+
+![Arpegiador](docs/img/04-arpegiador.png)
+
+## Dos vistas y cinco estilos
+
+Cambia entre **Estudio** (rueda del bucle y editor a la derecha) y **Líneas** (todas las pistas como línea de tiempo) con los botones de arriba o con la tecla **V**.
+
+![Vista Líneas](docs/img/07-lineas.png)
+
+Hay cinco estilos visuales (Clásico, Neón, Hielo, Ámbar y Carbono). Cámbialos en el menú **⋯** o con la tecla **T**.
+
+![Estilos](docs/img/09-temas.png)
+
+## Usar un midiplus SmartPAD como controlador
+
+Sunloop reconoce el SmartPAD por su nombre y enciende cada pad con el **color de su pista**.
+
+![Mapa del SmartPAD](docs/img/10-smartpad.png)
+
+- **Botones 1–8 de la derecha** (canal 16): eligen la pista.
+- **Fila 1:** REC de cada pista (parpadea al grabar).
+- **Fila 2:** Play/Stop, Fin de bucle, OVR, Deshacer, Mute, Solo, Metrónomo y Vaciar (mantén pulsado).
+- **Fila 3:** Mute por pista.
+- **Fila 4:** posición dentro del compás.
+- **Filas 5–8:** 32 pads para tocar la pista elegida. En una pista de pasos, cada pad es un carril de la caja de ritmos; si la pista está en REC, se graba.
+
+En **MIDI → Controlador de pads** puedes calibrar los pads, cambiar el canal de los LEDs y los valores de color, y probar los LEDs.
+
+## Atajos de teclado
+
+| Tecla | Acción |
+|---|---|
+| **Espacio** | Play / Stop |
+| **E** | Fin de bucle (modo libre) |
+| **V** | Cambiar de vista |
+| **T** | Cambiar de estilo |
+
+## Preguntas frecuentes
+
+**No aparece mi aparato MIDI.** Conéctalo antes de abrir Sunloop y revisa **MIDI**. Si usas un cable o interfaz, comprueba que el sistema lo ve.
+
+**Al tocar un acorde solo graba una secuencia.** Tienes el arpegiador activado en esa pista (etiqueta **ARP**). Apágalo en la pestaña Arpegiador.
+
+**El SmartPAD no responde o los colores no coinciden.** Abre **MIDI → Controlador de pads**, pulsa **Calibrar pads** y toca las tres esquinas que se piden. Ajusta los valores de color si hace falta.
+
+**¿Dónde se guarda mi trabajo?** En tu ordenador, dentro de la propia aplicación, de forma automática. Puedes exportar e importar proyectos desde el menú **⋯**.
+
+**¿Hay audio?** No, Sunloop trabaja solo con MIDI.
+
+## Compilar desde el código
+
+Necesitas [Node.js](https://nodejs.org) 20 o superior.
+
+```bash
+npm install
+npm start            # abrir Sunloop
+npm run dist:win     # instalador de Windows (en Windows)
+npm run dist:mac     # .dmg de Mac (en un Mac)
+```
+
+También puedes lanzar la acción **Compilar Sunloop** de la pestaña Actions de GitHub para generar las dos versiones.
