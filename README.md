@@ -24,7 +24,7 @@ Sunloop is a desktop app (Windows and Mac) for making loop-based music with MIDI
 - **Arpeggiator** with the classic patterns of 80s synths.
 - **Free-length loop**: record without deciding how many bars, then press "End loop" to fix the length without stopping anything.
 - **Polyphonic notes** and **controllers (CC)** recorded and saved.
-- **Pad controller**: support for the midiplus SmartPAD, with one colour per track.
+- **Pad controllers**: several at once — midiplus SmartPAD, Novation Launchpad (Mini/X/Pro MK3), Akai APC mini (MK1/MK2), MPK mini pads and any generic 8×8 pad, with one colour per track.
 - Everything is saved automatically on your computer.
 
 ## Install
@@ -89,9 +89,23 @@ There are five visual styles (Classic, Neon, Ice, Amber and Carbon). Change them
 
 ![Styles](docs/img/en/09-temas.png)
 
-## Using a midiplus SmartPAD as a controller
+## Using pads as a controller
 
-Sunloop recognises the SmartPAD by name and lights each pad with its **track colour**.
+Sunloop recognises these controllers by name — you can plug several at once — and lights each pad with its **track colour**:
+
+| Pad | Notes |
+|---|---|
+| **midiplus SmartPAD** | Track buttons 1–8 on the right (channel 16). |
+| **Novation Launchpad** (Mini / X / Pro MK3) | Sunloop switches it to Programmer mode by itself. Right column = track select. Older MK1/MK2 are not supported. |
+| **Akai APC mini** (MK1 / MK2) | Scene buttons = track select. MK1 LEDs are only green/red/yellow, so colours are approximated. |
+| **Akai MPK mini** (8 pads) | Its pads play the chosen track; keys and wheels keep working normally. |
+| **Novation Launchpad MK2** | Leave it in Session layout. Right column = track select. |
+| **Novation Launchpad / S / Mini** (MK1, MK2) | Right buttons = track select. LEDs are red/green/amber only, so colours are approximated. |
+| **Ableton Push 1 / 2** | 64 pads as the grid, no LEDs or track buttons (choose the track on screen). Use the “Live” port. |
+| **Akai MPD218 / MPD226 · LPD8 · Arturia BeatStep · MiniLab · Korg nanoPAD2** | Pad-only: the pads play the chosen track; keys, wheels and knobs keep working normally. If your pads send other notes, calibrate by pressing the first pad. |
+| **Generic 8×8 / 16 pads** | Add it by hand in **MIDI → Pad controllers** and calibrate it. |
+
+The layout below is the same on all grid controllers.
 
 ![SmartPAD map](docs/img/en/10-smartpad.png)
 
@@ -102,7 +116,7 @@ Sunloop recognises the SmartPAD by name and lights each pad with its **track col
 - **Row 4:** position within the bar.
 - **Rows 5–8:** 32 pads to play the chosen track. On a step track each pad is a drum-machine lane; if the track is in REC, it is recorded.
 
-In **MIDI → Pad controller** you can calibrate the pads, change the LED channel and colour values, and test the LEDs.
+In **MIDI → Pad controllers** you can add or remove pads, calibrate them, change the LED channel and colour values, and test the LEDs.
 
 ## Keyboard shortcuts
 
@@ -119,7 +133,7 @@ In **MIDI → Pad controller** you can calibrate the pads, change the LED channe
 
 **When I play a chord only a sequence is recorded.** The arpeggiator is on for that track (**ARP** tag). Turn it off in the Arpeggiator tab.
 
-**The SmartPAD doesn't respond or the colours don't match.** Open **MIDI → Pad controller**, press **Calibrate pads** and hit the three corners it asks for. Adjust the colour values if needed.
+**The SmartPAD doesn't respond or the colours don't match.** Open **MIDI → Pad controllers**, press **Calibrate pads** and hit the three corners it asks for. Adjust the colour values if needed.
 
 **Where is my work saved?** On your computer, inside the app, automatically. You can export and import projects from the **⋯** menu.
 

@@ -24,7 +24,7 @@ Sunloop es una aplicación de escritorio (Windows y Mac) para crear música en b
 - **Arpegiador** con los patrones clásicos de los sintetizadores de los 80.
 - **Bucle libre**: grabas sin decidir cuántos compases y, cuando quieras, pulsas «Fin de bucle» para fijar la longitud sin parar nada.
 - **Notas polifónicas** y **controladores (CC)** grabados y guardados.
-- **Controlador de pads**: soporte para el midiplus SmartPAD, con un color por pista.
+- **Controladores de pads**: varios a la vez — midiplus SmartPAD, Novation Launchpad (Mini/X/Pro MK3), Akai APC mini (MK1/MK2), pads del MPK mini y cualquier pad genérico 8×8, con un color por pista.
 - Todo se guarda automáticamente en tu ordenador.
 
 ## Instalar
@@ -89,9 +89,23 @@ Hay cinco estilos visuales (Clásico, Neón, Hielo, Ámbar y Carbono). Cámbialo
 
 ![Estilos](docs/img/es/09-temas.png)
 
-## Usar un midiplus SmartPAD como controlador
+## Usar pads como controlador
 
-Sunloop reconoce el SmartPAD por su nombre y enciende cada pad con el **color de su pista**.
+Sunloop reconoce estos controladores por su nombre —puedes conectar varios a la vez— y enciende cada pad con el **color de su pista**:
+
+| Pad | Notas |
+|---|---|
+| **midiplus SmartPAD** | Botones 1–8 de la derecha (canal 16) para elegir pista. |
+| **Novation Launchpad** (Mini / X / Pro MK3) | Sunloop lo pone solo en modo programador. Columna derecha = elegir pista. Los MK1/MK2 antiguos no están soportados. |
+| **Akai APC mini** (MK1 / MK2) | Botones de escena = elegir pista. Los LEDs del MK1 son solo verde/rojo/amarillo, así que los colores se aproximan. |
+| **Akai MPK mini** (8 pads) | Sus pads tocan la pista elegida; el teclado y las ruedas siguen funcionando. |
+| **Novation Launchpad MK2** | Déjalo en la disposición Session. Columna derecha = elegir pista. |
+| **Novation Launchpad / S / Mini** (MK1, MK2) | Botones de la derecha = elegir pista. Los LEDs son solo rojo/verde/ámbar, así que los colores se aproximan. |
+| **Ableton Push 1 / 2** | 64 pads como rejilla, sin LEDs ni botones de pista (elige la pista en pantalla). Usa el puerto «Live». |
+| **Akai MPD218 / MPD226 · LPD8 · Arturia BeatStep · MiniLab · Korg nanoPAD2** | Solo pads: tocan la pista elegida; teclas, ruedas y potenciómetros siguen funcionando. Si tus pads envían otras notas, calibra pulsando el primer pad. |
+| **Genérico 8×8 / 16 pads** | Añádelo a mano en **MIDI → Controladores de pads** y calíbralo. |
+
+El reparto de abajo es el mismo en todos los controladores de rejilla.
 
 ![Mapa del SmartPAD](docs/img/es/10-smartpad.png)
 
@@ -102,7 +116,7 @@ Sunloop reconoce el SmartPAD por su nombre y enciende cada pad con el **color de
 - **Fila 4:** posición dentro del compás.
 - **Filas 5–8:** 32 pads para tocar la pista elegida. En una pista de pasos, cada pad es un carril de la caja de ritmos; si la pista está en REC, se graba.
 
-En **MIDI → Controlador de pads** puedes calibrar los pads, cambiar el canal de los LEDs y los valores de color, y probar los LEDs.
+En **MIDI → Controladores de pads** puedes añadir o quitar pads, calibrarlos, cambiar el canal de los LEDs y los valores de color, y probar los LEDs.
 
 ## Atajos de teclado
 
@@ -119,7 +133,7 @@ En **MIDI → Controlador de pads** puedes calibrar los pads, cambiar el canal d
 
 **Al tocar un acorde solo graba una secuencia.** Tienes el arpegiador activado en esa pista (etiqueta **ARP**). Apágalo en la pestaña Arpegiador.
 
-**El SmartPAD no responde o los colores no coinciden.** Abre **MIDI → Controlador de pads**, pulsa **Calibrar pads** y toca las tres esquinas que se piden. Ajusta los valores de color si hace falta.
+**El SmartPAD no responde o los colores no coinciden.** Abre **MIDI → Controladores de pads**, pulsa **Calibrar pads** y toca las tres esquinas que se piden. Ajusta los valores de color si hace falta.
 
 **¿Dónde se guarda mi trabajo?** En tu ordenador, dentro de la propia aplicación, de forma automática. Puedes exportar e importar proyectos desde el menú **⋯**.
 
