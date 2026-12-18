@@ -1,129 +1,132 @@
 <p align="center"><img src="docs/img/icono.png" width="140" alt="Sunloop"></p>
+<p align="center"><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a></p>
 
 <h1 align="center">Sunloop</h1>
-<p align="center"><b>Looper, secuenciador y arpegiador MIDI multidispositivo</b><br>
-Graba con tu teclado, toca con tus pads y haz sonar tus cajas de ritmos y sintetizadores, todo en un bucle.</p>
+<p align="center"><b>Multi-device MIDI looper, sequencer and arpeggiator</b><br>
+Record with your keyboard, play your pads and drive your drum machines and synths, all in one loop.</p>
 
-![Sunloop](docs/img/01-estudio.png)
+![Sunloop](docs/img/en/01-estudio.png)
 
-## Qué es
+## What is it
 
-Sunloop es una aplicación de escritorio (Windows y Mac) para crear música en bucle con aparatos MIDI:
+Sunloop is a desktop app (Windows and Mac) for making loop-based music with MIDI gear:
 
-- **8 pistas**, cada una con su propia **entrada y salida** (dispositivo y canal MIDI). Puedes grabar desde varios aparatos a la vez, cada uno en su pista.
-- **Pistas de notas** (sintetizadores, teclados) y **pistas de pasos** (cajas de ritmos y samplers como la Behringer RD-8 o la Novation Circuit Rhythm).
-- **Grabación normal u overdub** por pista, con cuantización al grabar o después.
-- **Arpegiador** con los patrones clásicos de los sintetizadores de los 80.
-- **Bucle libre**: grabas sin decidir cuántos compases y, cuando quieras, pulsas «Fin de bucle» para fijar la longitud sin parar nada.
-- **Notas polifónicas** y **controladores (CC)** grabados y guardados.
-- **Controlador de pads**: soporte para el midiplus SmartPAD, con un color por pista.
-- Todo se guarda automáticamente en tu ordenador.
+- **8 tracks**, each with its own **input and output** (MIDI device and channel). Record from several devices at once, each on its own track.
+- **Note tracks** (synths, keyboards) and **step tracks** (drum machines and samplers such as the Behringer RD-8 or the Novation Circuit Rhythm).
+- **Replace or overdub** recording per track, with quantization while recording or afterwards.
+- **Arpeggiator** with the classic patterns of 80s synths.
+- **Free-length loop**: record without deciding how many bars, then press "End loop" to fix the length without stopping anything.
+- **Polyphonic notes** and **controllers (CC)** recorded and saved.
+- **Pad controller**: support for the midiplus SmartPAD, with one colour per track.
+- Everything is saved automatically on your computer.
 
-## Instalar
+## Install
 
-Descarga la última versión desde la pestaña **Actions** del repositorio (apartado *Artifacts* de la última compilación):
+Download the latest version from the **[Releases](https://github.com/ofafian/sunloop/releases/latest)** page (no GitHub account needed):
 
-| Sistema | Archivo | Cómo instalarlo |
+| System | File | How to install |
 |---|---|---|
-| **Windows** | `Sunloop Setup … .exe` (instalador) o `Sunloop … .exe` (portátil, no necesita instalación) | Doble clic. Si aparece el aviso azul de SmartScreen, pulsa **Más información → Ejecutar de todas formas**. |
-| **Mac** | `Sunloop … .dmg` | Ábrelo y arrastra Sunloop a Aplicaciones. La primera vez: clic derecho sobre la app → **Abrir** (la app aún no está firmada por Apple). |
+| **Windows** | `Sunloop Setup … .exe` (installer) or `Sunloop … .exe` (portable, no install needed) | Double-click. If the blue SmartScreen warning appears, click **More info → Run anyway**. |
+| **Mac** | `Sunloop … .dmg` | Open it and drag Sunloop to Applications. The first time: right-click the app → **Open** (the app is not yet signed by Apple). |
 
-Conecta tus aparatos MIDI **antes** de abrir Sunloop. Los permisos de MIDI ya vienen concedidos.
+Connect your MIDI devices **before** opening Sunloop. MIDI permissions are already granted.
 
-## Primeros pasos
+The app starts in **English**; switch to Français or Español in the **⋯ → Language** menu.
 
-### 1. Conecta tus aparatos
-Pulsa **MIDI** (arriba a la derecha) para ver las entradas y salidas detectadas. Si quieres que una caja de ritmos o un sampler vaya a tempo, activa **Enviar reloj + Start/Stop** en su salida y pon el aparato en sincronía MIDI externa.
+## Getting started
 
-![Dispositivos MIDI](docs/img/08-midi.png)
+### 1. Connect your devices
+Click **MIDI** (top right) to see the detected inputs and outputs. If you want a drum machine or sampler to follow the tempo, enable **Send clock + Start/Stop** on its output and set the device to external MIDI sync.
 
-### 2. Elige entrada y salida de cada pista
-Selecciona una pista y abre **Entrada y salida**. Con **Aprender**, toca una nota en tu teclado y Sunloop asigna su dispositivo y canal. Con **Prueba** envías una nota a la salida para comprobar que suena.
+![MIDI devices](docs/img/en/08-midi.png)
 
-![Entrada y salida](docs/img/05-entrada-salida.png)
+### 2. Choose each track's input and output
+Select a track and open **Input and output**. With **Learn**, play a note on your keyboard and Sunloop assigns its device and channel. With **Test** you send a note to the output to check it sounds.
 
-### 3. Graba
-Pulsa el círculo rojo de una pista y toca. Se graba de forma continua y el bucle sigue sonando.
+![Input and output](docs/img/en/05-entrada-salida.png)
 
-- **Reemplazar / Superponer** (abajo a la derecha): la grabación borra lo que había o se añade encima. La etiqueta **REC** u **OVR** de cada pista te recuerda el modo.
-- **Bucle libre**: empieza a grabar sin elegir compases. Cuando termines una vuelta, pulsa **Fin de bucle** (o la tecla **E**) y el compás actual pasa a ser el último, sin parar la grabación ni la reproducción.
-- **Compases fijos**: elige 1, 2, 4 u 8 compases en el menú de longitud, o ajústalos con −, +, ×2.
-- **Cuantización**: en **Grabación** eliges la rejilla (1/4, 1/8, 1/16, tresillos, 1/32) o la dejas libre y cuantizas después desde el editor.
+### 3. Record
+Press the red circle on a track and play. Recording is continuous and the loop keeps playing.
 
-### 4. Edita las notas
-Cada pista de notas tiene un piano roll para dibujar, mover y borrar notas, con zoom y edición de velocidad y CC.
+- **Replace / Layer** (bottom right): recording either erases what was there or adds on top. The **REC** or **OVR** tag on each track reminds you of the mode.
+- **Free loop**: start recording without choosing bars. When you finish a pass, press **End loop** (or the **E** key) and the current bar becomes the last one, without stopping recording or playback.
+- **Fixed bars**: pick 1, 2, 4 or 8 bars in the length menu, or adjust with −, +, ×2.
+- **Quantization**: in **Recording** choose the grid (1/4, 1/8, 1/16, triplets, 1/32) or leave it free and quantize later from the editor.
 
-![Notas](docs/img/02-notas.png)
+### 4. Edit the notes
+Every note track has a piano roll to draw, move and delete notes, with zoom and velocity and CC editing.
 
-Con **Pantalla completa** (o doble clic en la pista) se abre el editor a toda pantalla:
+![Notes](docs/img/en/02-notas.png)
 
-![Editor a pantalla completa](docs/img/06-editor-completo.png)
+With **Full screen** (or double-click the track) the editor opens full screen:
 
-### 5. Cajas de ritmos y samplers
-Las pistas de **pasos** funcionan como una caja de ritmos de 16 o 32 pasos con varios carriles. Elige el mapa de tu aparato (RD-8, TR-808/909, Circuit Rhythm…) y dibuja los pasos, o toca tus pads y se graban solos.
+![Full-screen editor](docs/img/en/06-editor-completo.png)
 
-![Pasos](docs/img/03-pasos.png)
+### 5. Drum machines and samplers
+**Step** tracks work like a 16- or 32-step drum machine with several lanes. Pick your device's map (RD-8, TR-808/909, Circuit Rhythm…) and draw the steps, or play your pads and they are recorded for you.
 
-### 6. Arpegiador
-En la pestaña **Arpegiador** de una pista de notas hay estilos inspirados en sintetizadores de los 80 (Juno-60, Jupiter-8, SH-101…) y varios patrones (subir, bajar, sube-baja, aleatorio, orden tocado…), con velocidad, octavas, duración y swing ajustables. Con el arpegiador activo (etiqueta **ARP** en la pista), lo que tocas se arpegia y eso es lo que se graba. Para grabar acordes tal cual, déjalo apagado.
+![Steps](docs/img/en/03-pasos.png)
 
-![Arpegiador](docs/img/04-arpegiador.png)
+### 6. Arpeggiator
+The **Arpeggiator** tab of a note track offers styles inspired by 80s synths (Juno-60, Jupiter-8, SH-101…) and several patterns (up, down, up-down, random, played order…), with adjustable rate, octaves, length and swing. With the arpeggiator on (**ARP** tag on the track), what you play is arpeggiated and that is what gets recorded. To record chords as played, leave it off.
 
-## Dos vistas y cinco estilos
+![Arpeggiator](docs/img/en/04-arpegiador.png)
 
-Cambia entre **Estudio** (rueda del bucle y editor a la derecha) y **Líneas** (todas las pistas como línea de tiempo) con los botones de arriba o con la tecla **V**.
+## Two views and five styles
 
-![Vista Líneas](docs/img/07-lineas.png)
+Switch between **Studio** (loop wheel and editor on the right) and **Lines** (all tracks as a timeline) with the buttons at the top or the **V** key.
 
-Hay cinco estilos visuales (Clásico, Neón, Hielo, Ámbar y Carbono). Cámbialos en el menú **⋯** o con la tecla **T**.
+![Lines view](docs/img/en/07-lineas.png)
 
-![Estilos](docs/img/09-temas.png)
+There are five visual styles (Classic, Neon, Ice, Amber and Carbon). Change them in the **⋯** menu or with the **T** key.
 
-## Usar un midiplus SmartPAD como controlador
+![Styles](docs/img/en/09-temas.png)
 
-Sunloop reconoce el SmartPAD por su nombre y enciende cada pad con el **color de su pista**.
+## Using a midiplus SmartPAD as a controller
 
-![Mapa del SmartPAD](docs/img/10-smartpad.png)
+Sunloop recognises the SmartPAD by name and lights each pad with its **track colour**.
 
-- **Botones 1–8 de la derecha** (canal 16): eligen la pista.
-- **Fila 1:** REC de cada pista (parpadea al grabar).
-- **Fila 2:** Play/Stop, Fin de bucle, OVR, Deshacer, Mute, Solo, Metrónomo y Vaciar (mantén pulsado).
-- **Fila 3:** Mute por pista.
-- **Fila 4:** posición dentro del compás.
-- **Filas 5–8:** 32 pads para tocar la pista elegida. En una pista de pasos, cada pad es un carril de la caja de ritmos; si la pista está en REC, se graba.
+![SmartPAD map](docs/img/en/10-smartpad.png)
 
-En **MIDI → Controlador de pads** puedes calibrar los pads, cambiar el canal de los LEDs y los valores de color, y probar los LEDs.
+- **Buttons 1–8 on the right** (channel 16): choose the track.
+- **Row 1:** REC for each track (flashes while recording).
+- **Row 2:** Play/Stop, End loop, OVR, Undo, Mute, Solo, Metronome and Clear (hold).
+- **Row 3:** per-track Mute.
+- **Row 4:** position within the bar.
+- **Rows 5–8:** 32 pads to play the chosen track. On a step track each pad is a drum-machine lane; if the track is in REC, it is recorded.
 
-## Atajos de teclado
+In **MIDI → Pad controller** you can calibrate the pads, change the LED channel and colour values, and test the LEDs.
 
-| Tecla | Acción |
+## Keyboard shortcuts
+
+| Key | Action |
 |---|---|
-| **Espacio** | Play / Stop |
-| **E** | Fin de bucle (modo libre) |
-| **V** | Cambiar de vista |
-| **T** | Cambiar de estilo |
+| **Space** | Play / Stop |
+| **E** | End loop (free mode) |
+| **V** | Switch view |
+| **T** | Switch style |
 
-## Preguntas frecuentes
+## FAQ
 
-**No aparece mi aparato MIDI.** Conéctalo antes de abrir Sunloop y revisa **MIDI**. Si usas un cable o interfaz, comprueba que el sistema lo ve.
+**My MIDI device doesn't show up.** Connect it before opening Sunloop and check **MIDI**. If you use a cable or interface, make sure the system sees it.
 
-**Al tocar un acorde solo graba una secuencia.** Tienes el arpegiador activado en esa pista (etiqueta **ARP**). Apágalo en la pestaña Arpegiador.
+**When I play a chord only a sequence is recorded.** The arpeggiator is on for that track (**ARP** tag). Turn it off in the Arpeggiator tab.
 
-**El SmartPAD no responde o los colores no coinciden.** Abre **MIDI → Controlador de pads**, pulsa **Calibrar pads** y toca las tres esquinas que se piden. Ajusta los valores de color si hace falta.
+**The SmartPAD doesn't respond or the colours don't match.** Open **MIDI → Pad controller**, press **Calibrate pads** and hit the three corners it asks for. Adjust the colour values if needed.
 
-**¿Dónde se guarda mi trabajo?** En tu ordenador, dentro de la propia aplicación, de forma automática. Puedes exportar e importar proyectos desde el menú **⋯**.
+**Where is my work saved?** On your computer, inside the app, automatically. You can export and import projects from the **⋯** menu.
 
-**¿Hay audio?** No, Sunloop trabaja solo con MIDI.
+**Is there audio?** No, Sunloop works with MIDI only.
 
-## Compilar desde el código
+## Build from source
 
-Necesitas [Node.js](https://nodejs.org) 20 o superior.
+You need [Node.js](https://nodejs.org) 20 or later.
 
 ```bash
 npm install
-npm start            # abrir Sunloop
-npm run dist:win     # instalador de Windows (en Windows)
-npm run dist:mac     # .dmg de Mac (en un Mac)
+npm start            # run Sunloop
+npm run dist:win     # Windows installer (on Windows)
+npm run dist:mac     # Mac .dmg (on a Mac)
 ```
 
-También puedes lanzar la acción **Compilar Sunloop** de la pestaña Actions de GitHub para generar las dos versiones.
+The Windows and Mac versions are built automatically by GitHub Actions when a `v*` tag is pushed.

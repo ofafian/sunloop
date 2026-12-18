@@ -486,6 +486,9 @@ html[data-theme] #tracks .row .nm input:focus{background:var(--panel2)}
   #editor #roll{flex:1 1 auto;height:auto;min-height:110px}
   html[data-view=c] #roll{height:auto;min-height:90px}
 }
+#langList{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+#langList button{min-height:30px;padding:3px 10px}
+#langList button.on{background:var(--acc);border-color:var(--acc);color:#04101c}
 </style>
 </head>
 <body>
@@ -524,15 +527,11 @@ html[data-theme] #tracks .row .nm input:focus{background:var(--panel2)}
       <div class="themes" id="themeList"></div>
       <hr>
       <details class="help"><summary>¿Cómo se usa?</summary>
-  <ol>
-    <li>En cada pista elige <b>entrada</b> (de dónde graba) y <b>salida</b> (a qué aparato suena), cada una con su canal. Con <b>Aprender</b> solo tienes que tocar una nota.</li>
-    <li>Pulsa <b>REC</b> para grabar de cero o <b>OVR</b> para añadir encima (overdub). Si el tempo está parado, arranca solo con una cuenta atrás.</li>
-    <li><b>Sin decidir la longitud:</b> con “Libre” grabas lo que quieras; al pulsar otra vez REC/OVR el bucle se cierra solo con los compases que hayas tocado y empieza a repetirse. Después puedes alargarlo con <b>+</b>, <b>×2</b> (copia lo grabado) y seguir añadiendo con OVR.</li>
-    <li><b>M</b> = silenciar, <b>S</b> = solo.</li>
-    <li>Cada pista puede ser <b>Notas</b> (looper, con arpegiador opcional) o <b>Pasos</b> (secuenciador de cajas de ritmos y samplers).</li>
-    <li>Todo se guarda solo en este navegador.</li>
-  </ol>
+  <ol id="helpList"></ol>
 </details>
+      <hr>
+      <div class="muted">Idioma</div>
+      <div class="langs" id="langList"></div>
       <hr>
       <button id="pNew">Nuevo proyecto</button>
       <button id="pExp">Exportar (.json)</button>
@@ -619,6 +618,56 @@ const DRUMS = {
 
 /* =====================  UTILIDADES  ===================== */
 const $ = (s, r = document) => r.querySelector(s);
+/* =====================  IDIOMAS (inglés por defecto · español · francés)  ===================== */
+const LANGS = ['en', 'es', 'fr'];
+const LANG = (() => { try { const v = localStorage.getItem('sunloop-lang'); if (LANGS.includes(v)) return v; } catch (e) {} return 'en'; })();
+const LI = LANG === 'fr' ? 1 : 0;
+const I18N = {"Acercar en horizontal (tiempo)": ["Zoom in horizontally (time)", "Zoom avant horizontal (temps)"], "Acercar en vertical (notas)": ["Zoom in vertically (notes)", "Zoom avant vertical (notes)"], "Alejar en horizontal (tiempo)": ["Zoom out horizontally (time)", "Zoom arrière horizontal (temps)"], "Alejar en vertical (notas)": ["Zoom out vertically (notes)", "Zoom arrière vertical (notes)"], "Ajustar": ["Fit", "Ajuster"], "Ajustar la vista a todas las notas (tecla 0)": ["Fit the view to all notes (key 0)", "Ajuster la vue à toutes les notes (touche 0)"], "Aprender": ["Learn", "Apprendre"], "Cada anillo es una pista. Clic en un anillo para seleccionarla.": ["Each ring is a track. Click a ring to select it.", "Chaque anneau est une piste. Cliquez sur un anneau pour la sélectionner."], "Cambiar de vista (tecla V)": ["Switch view (key V)", "Changer de vue (touche V)"], "Cerrar (Esc)": ["Close (Esc)", "Fermer (Échap)"], "Cerrar": ["Close", "Fermer"], "✕ Cerrar": ["✕ Close", "✕ Fermer"], "Cuantiza la selección (o todo si no hay selección) a la rejilla": ["Quantize the selection (or everything if nothing is selected) to the grid", "Quantifie la sélection (ou tout s’il n’y a pas de sélection) sur la grille"], "Cuantización aplicada mientras grabas. También puedes cuantizar después, nota a nota, desde el editor de cada pista.": ["Quantization applied while recording. You can also quantize afterwards, note by note, from each track's editor.", "Quantification appliquée pendant l’enregistrement. Vous pouvez aussi quantifier après, note par note, depuis l’éditeur de chaque piste."], "Cuantización, metrónomo y cuenta atrás": ["Quantization, metronome and count-in", "Quantification, métronome et décompte"], "Cuantizar al grabar": ["Quantize while recording", "Quantifier à l’enregistrement"], "Cuenta atrás": ["Count-in", "Décompte"], "Deshacer (Ctrl+Z)": ["Undo (Ctrl+Z)", "Annuler (Ctrl+Z)"], "Dispositivos MIDI y sincronización": ["MIDI devices and sync", "Appareils MIDI et synchronisation"], "Duración del bucle": ["Loop length", "Durée de la boucle"], "Editor de pista": ["Track editor", "Éditeur de piste"], "Estilo (tecla T)": ["Style (key T)", "Style (touche T)"], "Estilo, proyecto y más": ["Style, project and more", "Style, projet et plus"], "Estudio": ["Studio", "Studio"], "Estudio: pistas, orbe y editor": ["Studio: tracks, orb and editor", "Studio : pistes, orbe et éditeur"], "Exportar (.json)": ["Export (.json)", "Exporter (.json)"], "Fuerza de la cuantización": ["Quantize strength", "Force de la quantification"], "Grabación": ["Recording", "Enregistrement"], "Importar…": ["Import…", "Importer…"], "Libre": ["Free", "Libre"], "Líneas": ["Lines", "Lignes"], "Líneas: todas las pistas en una línea de tiempo": ["Lines: all tracks on one timeline", "Lignes : toutes les pistes sur une seule ligne de temps"], "Marca el tempo tocando varias veces": ["Set the tempo by tapping several times", "Réglez le tempo en tapant plusieurs fois"], "Marcar tempo (TAP)": ["Tap tempo (TAP)", "Tap tempo (TAP)"], "Metrónomo": ["Metronome", "Métronome"], "Más opciones": ["More options", "Plus d’options"], "Notas": ["Notes", "Notes"], "Nuevo proyecto": ["New project", "Nouveau projet"], "Pantalla completa del navegador": ["Browser full screen", "Plein écran du navigateur"], "Pasos": ["Steps", "Pas"], "Pistas": ["Tracks", "Pistes"], "Rejilla": ["Grid", "Grille"], "Reproducir / parar (Espacio)": ["Play / stop (Space)", "Lecture / arrêt (Espace)"], "Reproducir / parar (barra espaciadora)": ["Play / stop (space bar)", "Lecture / arrêt (barre d’espace)"], "Rueda: zoom horizontal · Mayús + rueda: zoom vertical · Alt + arrastrar, ✋ o arrastrar la regla: mover la vista · Clic en vacío: nueva nota (arrastra para alargar) · Clic derecho: borrar · Supr: borrar selección · Flechas: mover selección · Espacio: play/stop · Móvil: pellizca para hacer zoom": ["Wheel: horizontal zoom · Shift + wheel: vertical zoom · Alt + drag, ✋ or drag the ruler: move the view · Click on empty space: new note (drag to lengthen) · Right click: delete · Del: delete selection · Arrows: move selection · Space: play/stop · Mobile: pinch to zoom", "Molette : zoom horizontal · Maj + molette : zoom vertical · Alt + glisser, ✋ ou glisser la règle : déplacer la vue · Clic dans le vide : nouvelle note (glisser pour allonger) · Clic droit : supprimer · Suppr : supprimer la sélection · Flèches : déplacer la sélection · Espace : lecture/arrêt · Mobile : pincer pour zoomer"], "Seguir": ["Follow", "Suivre"], "Silenciar todo (pánico)": ["Silence everything (panic)", "Tout couper (panique)"], "Sunloop · looper MIDI": ["Sunloop · MIDI looper", "Sunloop · looper MIDI"], "Vista del bucle": ["Loop view", "Vue de la boucle"], "¿Cómo se usa?": ["How does it work?", "Comment ça marche ?"], "⌗ Cuantizar": ["⌗ Quantize", "⌗ Quantifier"], "Cuantizar": ["Quantize", "Quantifier"], "Idioma": ["Language", "Langue"], " — conecta tus aparatos por USB/MIDI": [" — connect your devices via USB/MIDI", " — branchez vos appareils en USB/MIDI"], "+ Añadir CC…": ["+ Add CC…", "+ Ajouter un CC…"], "16 pasos = 1 compás": ["16 steps = 1 bar", "16 pas = 1 mesure"], "Al grabar": ["When recording", "À l’enregistrement"], "Al grabar: reemplaza lo que hay": ["When recording: replaces what is there", "À l’enregistrement : remplace l’existant"], "Al grabar: superpone sin borrar": ["When recording: layers on top without erasing", "À l’enregistrement : superpose sans effacer"], "Arpegiador activado: los acordes se convierten en secuencia": ["Arpeggiator on: chords are turned into a sequence", "Arpégiateur activé : les accords deviennent une séquence"], "Arpegiador estilo años 80": ["80s-style arpeggiator", "Arpégiateur style années 80"], "Arpegiador": ["Arpeggiator", "Arpégiateur"], "Automático (primera salida)": ["Automatic (first output)", "Automatique (première sortie)"], "Añadir un compás vacío al final": ["Add an empty bar at the end", "Ajouter une mesure vide à la fin"], "Borrar este CC": ["Delete this CC", "Supprimer ce CC"], "Borrar CC": ["Delete CC", "Supprimer le CC"], "Borrar todos los CC de esta pista": ["Delete all CCs on this track", "Supprimer tous les CC de cette piste"], "Borrar todos los datos de este controlador": ["Delete all data of this controller", "Supprimer toutes les données de ce contrôleur"], "Botones 1–8 de la derecha: elegir pista · Fila 1: REC de cada pista · Fila 2: play/stop, fin de bucle, OVR, deshacer, mute, solo, metrónomo, vaciar (mantén pulsado) · Fila 3: mute por pista · Fila 4: posición en el compás · Filas 5–8: pads para tocar la pista elegida (los carriles de la caja de ritmos, de abajo-izquierda hacia arriba) y grabarlos. Si los colores no coinciden, cambia los valores de color o el canal; si los pads no responden, calibra.": ["Buttons 1–8 on the right: choose the track · Row 1: REC for each track · Row 2: play/stop, end of loop, OVR, undo, mute, solo, metronome, clear (hold) · Row 3: mute per track · Row 4: position in the bar · Rows 5–8: pads to play the chosen track (the drum machine lanes, from bottom-left upwards) and record them. If the colors don't match, change the color values or the channel; if the pads don't respond, calibrate.", "Boutons 1–8 à droite : choisir la piste · Rangée 1 : REC de chaque piste · Rangée 2 : lecture/arrêt, fin de boucle, OVR, annuler, mute, solo, métronome, effacer (maintenir) · Rangée 3 : mute par piste · Rangée 4 : position dans la mesure · Rangées 5–8 : pads pour jouer la piste choisie (les voies de la boîte à rythmes, du bas à gauche vers le haut) et les enregistrer. Si les couleurs ne correspondent pas, changez les valeurs de couleur ou le canal ; si les pads ne répondent pas, calibrez."], "Calibración no válida: pulsa abajo-izquierda, abajo-derecha y arriba-izquierda (esquinas de la rejilla 8×8).": ["Invalid calibration: press bottom-left, bottom-right and top-left (corners of the 8×8 grid).", "Calibrage non valide : appuyez sur bas-gauche, bas-droite et haut-gauche (coins de la grille 8×8)."], "Calibración: pulsa el pad de {0}": ["Calibration: press the {0} pad", "Calibrage : appuyez sur le pad {0}"], "Calibrando… pulsa el pad de {0}": ["Calibrating… press the {0} pad", "Calibrage… appuyez sur le pad {0}"], "abajo a la derecha": ["bottom-right", "en bas à droite"], "abajo a la izquierda": ["bottom-left", "en bas à gauche"], "arriba a la izquierda": ["top-left", "en haut à gauche"], "Calibrar pads": ["Calibrate pads", "Calibrer les pads"], "Canal de los LEDs": ["LED channel", "Canal des LED"], "Clic en una nota = borrarla · doble clic en vacío = añadir nota": ["Click a note = delete it · double-click on empty space = add a note", "Clic sur une note = la supprimer · double-clic dans le vide = ajouter une note"], "Clic o arrastra para dibujar · REC/OVR + tus pads para grabar en directo (una nota nueva añade una fila) · para Circuit Rhythm por canales 1–8 usa el mapa “Genérico” o “Melódico”.": ["Click or drag to draw · REC/OVR + your pads to record live (a new note adds a row) · for Circuit Rhythm on channels 1–8 use the “Generic” or “Melodic” map.", "Cliquez ou glissez pour dessiner · REC/OVR + vos pads pour enregistrer en direct (une nouvelle note ajoute une ligne) · pour le Circuit Rhythm sur les canaux 1–8, utilisez la carte « Générique » ou « Mélodique »."], "Clic y toca una nota/pad para cambiar la nota MIDI de este sonido": ["Click and play a note/pad to change this sound's MIDI note", "Cliquez et jouez une note/un pad pour changer la note MIDI de ce son"], "Clásico": ["Classic", "Classique"], "El de siempre": ["The usual one", "Le classique"], "Con el arpegiador activo, lo que tocas se arpegia en el tempo del bucle y eso es lo que se graba.": ["With the arpeggiator on, what you play is arpeggiated at the loop's tempo and that is what gets recorded.", "Avec l’arpégiateur activé, ce que vous jouez est arpégé au tempo de la boucle et c’est ce qui est enregistré."], "Controlador de pads (midiplus SmartPAD)": ["Pad controller (midiplus SmartPAD)", "Contrôleur de pads (midiplus SmartPAD)"], "Cuantizar después de grabar (no destructivo: parte siempre del tiempo original)": ["Quantize after recording (non-destructive: always starts from the original timing)", "Quantifier après l’enregistrement (non destructif : repart toujours du timing d’origine)"], "Cyberpunk · cian y magenta": ["Cyberpunk · cyan and magenta", "Cyberpunk · cyan et magenta"], "De dónde graba esta pista": ["Where this track records from", "D’où cette piste enregistre"], "Deshacer el último cambio de esta pista": ["Undo the last change on this track", "Annuler la dernière modification de cette piste"], "Doblar la longitud copiando lo grabado (luego varía la 2.ª mitad con OVR)": ["Double the length by copying what was recorded (then vary the 2nd half with OVR)", "Doubler la longueur en copiant l’enregistrement (puis varier la 2e moitié avec OVR)"], "Duración": ["Length", "Durée"], "Dónde suena esta pista": ["Where this track plays", "Où cette piste est jouée"], "Editor grande con zoom, selección, velocidad y CC": ["Large editor with zoom, selection, velocity and CC", "Grand éditeur avec zoom, sélection, vélocité et CC"], "Entrada del pad": ["Pad input", "Entrée du pad"], "Entrada del reloj externo": ["External clock input", "Entrée de l’horloge externe"], "Entrada y salida": ["Input and output", "Entrée et sortie"], "Envía una nota de prueba": ["Sends a test note", "Envoie une note de test"], "Ese archivo no parece un proyecto de Looper MIDI.": ["That file doesn't look like a Sunloop project.", "Ce fichier ne ressemble pas à un projet Sunloop."], "Este navegador no permite MIDI. Abre esta página en Chrome, Edge u Opera.": ["This browser does not support MIDI. Open this page in Chrome, Edge or Opera.", "Ce navigateur ne prend pas en charge le MIDI. Ouvrez cette page dans Chrome, Edge ou Opera."], "Esto vacía todas las pistas y vuelve a la longitud libre. ¿Continuar?": ["This clears all tracks and goes back to free length. Continue?", "Cela vide toutes les pistes et revient à la longueur libre. Continuer ?"], "Estás viendo la página dentro de otra página: el MIDI puede estar bloqueado. Ábrela directamente en Chrome o Edge.": ["You are viewing the page inside another page: MIDI may be blocked. Open it directly in Chrome or Edge.", "Vous voyez la page à l’intérieur d’une autre page : le MIDI peut être bloqué. Ouvrez-la directement dans Chrome ou Edge."], "Expresión": ["Expression", "Expression"], "Externo (sigue a un aparato)": ["External (follows a device)", "Externe (suit un appareil)"], "Fijar el bucle en {0}": ["Set the loop to {0}", "Fixer la boucle à {0}"], "Fin de bucle": ["End of loop", "Fin de boucle"], "General MIDI (batería)": ["General MIDI (drums)", "General MIDI (batterie)"], "Genérico (notas 36–43)": ["Generic (notes 36–43)", "Générique (notes 36–43)"], "Grabando sin límite de compases: toca lo que quieras y pulsa otra vez REC/OVR para cerrar el bucle; se ajusta a los compases que hayas tocado.": ["Recording with no bar limit: play whatever you like and press REC/OVR again to close the loop; it adjusts to the bars you played.", "Enregistrement sans limite de mesures : jouez ce que vous voulez et appuyez de nouveau sur REC/OVR pour fermer la boucle ; elle s’ajuste aux mesures jouées."], "Grabar": ["Record", "Enregistrer"], "Grabar de cero (reemplaza lo que hay)": ["Record from scratch (replaces what is there)", "Enregistrer de zéro (remplace l’existant)"], "Grabar encima (superponer) sin borrar": ["Record on top (overdub) without erasing", "Enregistrer par-dessus (overdub) sans effacer"], "Hold (mantener notas)": ["Hold (sustain notes)", "Hold (maintenir les notes)"], "Interno (este looper manda)": ["Internal (this looper is the master)", "Interne (ce looper est le maître)"], "MIDI no está disponible en este navegador o no se ha concedido el permiso. Usa Chrome, Edge u Opera.": ["MIDI is not available in this browser or permission was not granted. Use Chrome, Edge or Opera.", "Le MIDI n’est pas disponible dans ce navigateur ou l’autorisation n’a pas été accordée. Utilisez Chrome, Edge ou Opera."], "Mantén pulsadas las teclas y suena el arpegio": ["Hold the keys and the arpeggio plays", "Maintenez les touches et l’arpège joue"], "Marca el compás actual como el último del bucle. No para la grabación ni la reproducción. (tecla E)": ["Marks the current bar as the last one of the loop. Does not stop recording or playback. (key E)", "Marque la mesure actuelle comme la dernière de la boucle. N’arrête ni l’enregistrement ni la lecture. (touche E)"], "Marca el fin del bucle mientras grabas o reproduces: el compás en el que estés será el último.": ["Mark the end of the loop while recording or playing: the bar you are in will be the last one.", "Marquez la fin de la boucle pendant l’enregistrement ou la lecture : la mesure en cours sera la dernière."], "Melódico: Do menor pentatónica": ["Melodic: C minor pentatonic", "Mélodique : do mineur pentatonique"], "Minimalista · grafito y oro": ["Minimalist · graphite and gold", "Minimaliste · graphite et or"], "Modulación": ["Modulation", "Modulation"], "Neón": ["Neon", "Néon"], "No hay entradas conectadas": ["No inputs connected", "Aucune entrée connectée"], "No hay salidas conectadas": ["No outputs connected", "Aucune sortie connectée"], "No se pudo acceder a MIDI. Permite el acceso a dispositivos MIDI cuando el navegador lo pida (y abre la página en Chrome/Edge si ves este mensaje).": ["Could not access MIDI. Allow access to MIDI devices when the browser asks (and open the page in Chrome/Edge if you see this message).", "Impossible d’accéder au MIDI. Autorisez l’accès aux appareils MIDI quand le navigateur le demande (et ouvrez la page dans Chrome/Edge si vous voyez ce message)."], "Nombre de la pista": ["Track name", "Nom de la piste"], "Notas grabadas": ["Recorded notes", "Notes enregistrées"], "Novation Circuit Rhythm (canal 16, pistas 1-8)": ["Novation Circuit Rhythm (channel 16, tracks 1-8)", "Novation Circuit Rhythm (canal 16, pistes 1-8)"], "Overdub: añadir encima sin borrar": ["Overdub: add on top without erasing", "Overdub : ajouter par-dessus sans effacer"], "Pads calibrados: abajo-izquierda = nota {0}": ["Pads calibrated: bottom-left = note {0}", "Pads calibrés : bas-gauche = note {0}"], "Para que una caja de ritmos o un sampler vaya a tempo con el looper, activa “Enviar reloj” en su salida y pon el aparato en sincronía MIDI externa.": ["For a drum machine or sampler to run in tempo with the looper, enable “Send clock” on its output and set the device to external MIDI sync.", "Pour qu’une boîte à rythmes ou un sampler suive le tempo du looper, activez « Envoyer l’horloge » sur sa sortie et réglez l’appareil en synchro MIDI externe."], "Parar de grabar": ["Stop recording", "Arrêter l’enregistrement"], "Patrón": ["Pattern", "Motif"], "Presión canal": ["Channel pressure", "Pression de canal"], "Presión de canal": ["Channel pressure", "Pression de canal"], "Presión {0}": ["Pressure {0}", "Pression {0}"], "Prueba de LEDs: {0} (valor {1})": ["LED test: {0} (value {1})", "Test des LED : {0} (valeur {1})"], "Reemplazar borra la pista al grabar; Superponer añade encima": ["Replace clears the track when recording; Layer adds on top", "Remplacer efface la piste à l’enregistrement ; Superposer ajoute par-dessus"], "Secuenciador por pasos": ["Step sequencer", "Séquenceur pas à pas"], "Sin datos: dibuja aquí con el ratón (clic derecho o Mayús = borrar) o graba moviendo tu mando": ["No data: draw here with the mouse (right click or Shift = erase) or record by moving your controller", "Aucune donnée : dessinez ici avec la souris (clic droit ou Maj = effacer) ou enregistrez en bougeant votre contrôleur"], "Sin límite: grabas lo que quieras y al volver a pulsar REC el bucle se ajusta a los compases tocados": ["No limit: record whatever you like and when you press REC again the loop fits the bars played", "Sans limite : enregistrez ce que vous voulez et, en rappuyant sur REC, la boucle s’ajuste aux mesures jouées"], "Sincronización": ["Synchronization", "Synchronisation"], "Solo": ["Solo", "Solo"], "Terminal retro · fósforo": ["Retro terminal · phosphor", "Terminal rétro · phosphore"], "Tipo de pista": ["Track type", "Type de piste"], "Toca una nota en tu teclado/pad y se asignará su dispositivo y canal": ["Play a note on your keyboard/pad and its device and channel will be assigned", "Jouez une note sur votre clavier/pad et son appareil et son canal seront assignés"], "Toca una nota…": ["Play a note…", "Jouez une note…"], "Tocar este sonido (también lo graba si estás grabando)": ["Play this sound (it also records if you are recording)", "Jouer ce son (il s’enregistre aussi si vous enregistrez)"], "Todos los canales": ["All channels", "Tous les canaux"], "Todos los dispositivos": ["All devices", "Tous les appareils"], "Un compás menos (no borra nada)": ["One bar less (erases nothing)", "Une mesure de moins (n’efface rien)"], "Usar como controlador de Sunloop": ["Use as a Sunloop controller", "Utiliser comme contrôleur de Sunloop"], "Vaciar la pista (notas, pasos y CC)": ["Clear the track (notes, steps and CC)", "Vider la piste (notes, pas et CC)"], "Vaciar todo y volver a longitud libre": ["Clear everything and go back to free length", "Tout vider et revenir à la longueur libre"], "Valores de color (rojo, verde, azul, magenta, cian, amarillo, blanco)": ["Color values (red, green, blue, magenta, cyan, yellow, white)", "Valeurs de couleur (rouge, vert, bleu, magenta, cyan, jaune, blanc)"], "caja de ritmos, sampler": ["drum machine, sampler", "boîte à rythmes, sampler"], "teclado, synth": ["keyboard, synth", "clavier, synthé"], "libre": ["free", "libre"], "pasos": ["steps", "pas"], "notas": ["notes", "notes"], "notas + arp": ["notes + arp", "notes + arp"], "preparado": ["ready", "prêt"], "grabando": ["recording", "enregistrement"], "superponiendo": ["layering", "superposition"], "¿Borrar todo el proyecto actual y empezar de cero?": ["Delete the whole current project and start from scratch?", "Supprimer tout le projet actuel et repartir de zéro ?"], "Ámbar": ["Amber", "Ambre"], "Cristal esmerilado · aurora": ["Frosted glass · aurora", "Verre dépoli · aurore"], "Carbono": ["Carbon", "Carbone"], "Hielo": ["Ice", "Glace"], "— sin salida —": ["— no output —", "— aucune sortie —"], "Último mensaje: ": ["Last message: ", "Dernier message : "], "CC grabados: ": ["Recorded CCs: ", "CC enregistrés : "], "nota {0} (vel {1})": ["note {0} (vel {1})", "note {0} (vél {1})"], "nota {0} soltada": ["note {0} released", "note {0} relâchée"], "Pista {0} vaciada": ["Track {0} cleared", "Piste {0} vidée"], "Canal {0}": ["Channel {0}", "Canal {0}"], "Pista {0}": ["Track {0}", "Piste {0}"], "Bucle cerrado: {0}. Añade más con OVR, o cambia la longitud con − / + / ×2.": ["Loop closed: {0}. Add more with OVR, or change the length with − / + / ×2.", "Boucle fermée : {0}. Ajoutez avec OVR, ou changez la longueur avec − / + / ×2."], "Fin de bucle marcado: {0}. Sigue grabando y sonando; el bucle vuelve al principio al acabar este compás.": ["End of loop marked: {0}. Keep recording and playing; the loop returns to the start when this bar ends.", "Fin de boucle marquée : {0}. Continuez à enregistrer et à jouer ; la boucle revient au début à la fin de cette mesure."], "MIDI listo · {0} · {1}{2}": ["MIDI ready · {0} · {1}{2}", "MIDI prêt · {0} · {1}{2}"], "Parado": ["Stopped", "Arrêté"], "Cuenta {0}": ["Count {0}", "Décompte {0}"], "Libre · ": ["Free · ", "Libre · "], "Compás {0} · {1}": ["Bar {0} · {1}", "Mesure {0} · {1}"], "LIBRE · ": ["FREE · ", "LIBRE · "], "COMPÁS {0} · {1}": ["BAR {0} · {1}", "MESURE {0} · {1}"], "BPM · PARADO": ["BPM · STOPPED", "BPM · ARRÊT"], "Bombo": ["Kick", "Grosse caisse"], "Caja": ["Snare", "Caisse claire"], "HH cerrado": ["Closed HH", "HH fermé"], "HH abierto": ["Open HH", "HH ouvert"], "Tom bajo": ["Low tom", "Tom grave"], "Tom alto": ["High tom", "Tom aigu"], "Aliento": ["Breath", "Souffle"], "Banco": ["Bank", "Banque"], "Resonancia": ["Resonance", "Résonance"], "Volumen": ["Volume", "Volume"], "Salida": ["Output", "Sortie"], "Salidas": ["Outputs", "Sorties"], "Entrada": ["Input", "Entrée"], "Entradas": ["Inputs", "Entrées"], "Salida (LEDs)": ["Output (LEDs)", "Sortie (LED)"], "Enviar reloj + Start/Stop": ["Send clock + Start/Stop", "Envoyer l’horloge + Start/Stop"], "Reloj maestro": ["Master clock", "Horloge maître"], "Dispositivos MIDI": ["MIDI devices", "Appareils MIDI"], "Probar LEDs": ["Test LEDs", "Tester les LED"], "Prueba": ["Test", "Test"], "Pantalla completa": ["Full screen", "Plein écran"], "Dibujar": ["Draw", "Dessiner"], "Seleccionar": ["Select", "Sélectionner"], "Vista": ["View", "Vue"], "Pincel": ["Brush", "Pinceau"], "Velocidad": ["Velocity", "Vélocité"], "Reemplazar": ["Replace", "Remplacer"], "Superponer": ["Layer", "Superposer"], "Vaciar": ["Clear", "Vider"], "Silenciar": ["Mute", "Couper le son"], "Nuevo": ["New", "Nouveau"], "Ninguno": ["None", "Aucun"], "Acento": ["Accent", "Accent"], "Suave": ["Soft", "Doux"], "Tocada": ["Played", "Jouée"], "Fija": ["Fixed", "Fixe"], "Tresillo": ["Triplet", "Triolet"], "Octavas": ["Octaves", "Octaves"], "↑ Subir": ["↑ Up", "↑ Montée"], "↓ Bajar": ["↓ Down", "↓ Descente"], "↕ Sube-baja": ["↕ Up-down", "↕ Montée-descente"], "↕ Sube-baja (repite extremos)": ["↕ Up-down (repeat ends)", "↕ Montée-descente (répète les extrêmes)"], "⇆ Convergente": ["⇆ Converge", "⇆ Convergent"], "Aleatorio": ["Random", "Aléatoire"], "➜ Orden tocado": ["➜ Played order", "➜ Ordre joué"], "▮ Acorde a pulsos": ["▮ Chord on beats", "▮ Accord sur les temps"], "Acorde a pulsos · 1/8": ["Chord on beats · 1/8", "Accord sur les temps · 1/8"], "Bajar · 1/8 · 2 oct": ["Down · 1/8 · 2 oct", "Descente · 1/8 · 2 oct"], "Sube-baja · 1/16 · 2 oct": ["Up-down · 1/16 · 2 oct", "Montée-descente · 1/16 · 2 oct"], "Sube-baja · 1/16 · Hold": ["Up-down · 1/16 · Hold", "Montée-descente · 1/16 · Hold"], "Sube-baja · 1/16 · swing": ["Up-down · 1/16 · swing", "Montée-descente · 1/16 · swing"], "Subir · 1/16 · corto": ["Up · 1/16 · short", "Montée · 1/16 · court"], "Subir · 1/16T · 2 oct": ["Up · 1/16T · 2 oct", "Montée · 1/16T · 2 oct"], "Subir · 1/8 · 3 oct": ["Up · 1/8 · 3 oct", "Montée · 1/8 · 3 oct"], "Notes off": ["Notes off", "Notes off"], "rojo": ["red", "rouge"], "verde": ["green", "vert"], "azul": ["blue", "bleu"], "cian": ["cyan", "cyan"], "amarillo": ["yellow", "jaune"], "blanco": ["white", "blanc"]};
+Object.assign(I18N, {"Vuelve al tiempo exacto con el que tocaste cada nota": ["Go back to the exact timing you played each note with", "Revient au timing exact avec lequel vous avez joué chaque note"]});
+const HELP = {"es": "<li>En cada pista elige <b>entrada</b> (de dónde graba) y <b>salida</b> (a qué aparato suena), cada una con su canal. Con <b>Aprender</b> solo tienes que tocar una nota.</li>\n<li>Pulsa <b>REC</b> para grabar de cero o <b>OVR</b> para añadir encima (overdub). Si el tempo está parado, arranca solo con una cuenta atrás.</li>\n<li><b>Sin decidir la longitud:</b> con “Libre” grabas lo que quieras; al pulsar otra vez REC/OVR el bucle se cierra solo con los compases que hayas tocado y empieza a repetirse. Después puedes alargarlo con <b>+</b>, <b>×2</b> (copia lo grabado) y seguir añadiendo con OVR.</li>\n<li><b>M</b> = silenciar, <b>S</b> = solo.</li>\n<li>Cada pista puede ser <b>Notas</b> (looper, con arpegiador opcional) o <b>Pasos</b> (secuenciador de cajas de ritmos y samplers).</li>\n<li>Todo se guarda solo en este navegador.</li>", "en": "<li>On each track choose an <b>input</b> (where it records from) and an <b>output</b> (which device it plays), each with its channel. With <b>Learn</b> you just play a note.</li>\n<li>Press <b>REC</b> to record from scratch or <b>OVR</b> to add on top (overdub). If the tempo is stopped, it starts by itself with a count-in.</li>\n<li><b>Without deciding the length:</b> with “Free” you record whatever you like; when you press REC/OVR again the loop closes by itself with the bars you played and starts repeating. Afterwards you can lengthen it with <b>+</b>, <b>×2</b> (copies what was recorded) and keep adding with OVR.</li>\n<li><b>M</b> = mute, <b>S</b> = solo.</li>\n<li>Each track can be <b>Notes</b> (looper, with optional arpeggiator) or <b>Steps</b> (step sequencer for drum machines and samplers).</li>\n<li>Everything is saved automatically on this computer.</li>", "fr": "<li>Sur chaque piste, choisissez une <b>entrée</b> (d’où elle enregistre) et une <b>sortie</b> (quel appareil elle joue), chacune avec son canal. Avec <b>Apprendre</b>, il suffit de jouer une note.</li>\n<li>Appuyez sur <b>REC</b> pour enregistrer de zéro ou sur <b>OVR</b> pour ajouter par-dessus (overdub). Si le tempo est à l’arrêt, il démarre tout seul avec un décompte.</li>\n<li><b>Sans décider de la longueur :</b> avec « Libre », vous enregistrez ce que vous voulez ; en rappuyant sur REC/OVR, la boucle se ferme toute seule avec les mesures jouées et se met à tourner. Ensuite, vous pouvez l’allonger avec <b>+</b>, <b>×2</b> (copie l’enregistrement) et continuer à ajouter avec OVR.</li>\n<li><b>M</b> = couper le son, <b>S</b> = solo.</li>\n<li>Chaque piste peut être <b>Notes</b> (looper, avec arpégiateur facultatif) ou <b>Pas</b> (séquenceur pour boîtes à rythmes et samplers).</li>\n<li>Tout est enregistré automatiquement sur cet ordinateur.</li>"};
+const PATS = [[/^Pista (\d+)$/, ['Track $1', 'Piste $1']], [/^Canal (\d+)$/, ['Channel $1', 'Canal $1']], [/^Presión (.+)$/, ['Pressure $1', 'Pression $1']]];
+function T(s, ...a) {
+  let r = s;
+  if (LANG !== 'es' && typeof s === 'string') {
+    const e = I18N[s];
+    if (e) r = e[LI];
+    else {
+      const t = s.trim(), cc = /^CC(\d+) · (.+)$/.exec(s);
+      if (cc) r = 'CC' + cc[1] + ' · ' + T(cc[2]);
+      else if (t !== s && I18N[t]) r = s.replace(t, I18N[t][LI]);
+      else for (const [re, o] of PATS) { const m = re.exec(s); if (m) { r = o[LI].replace(/\$(\d)/g, (_, k) => m[k]); break; } }
+    }
+  }
+  return a.length ? r.replace(/\{(\d)\}/g, (_, k) => a[k] !== undefined ? a[k] : '') : r;
+}
+const nWord = (n, es, en, fr) => n + ' ' + (LANG === 'es' ? es : LANG === 'fr' ? fr : en)[n === 1 ? 0 : 1];
+const nBars = n => nWord(n, ['compás', 'compases'], ['bar', 'bars'], ['mesure', 'mesures']);
+const nIn = n => nWord(n, ['entrada', 'entradas'], ['input', 'inputs'], ['entrée', 'entrées']);
+const nOut = n => nWord(n, ['salida', 'salidas'], ['output', 'outputs'], ['sortie', 'sorties']);
+function i18nNode(n) {
+  if (n.nodeType === 3) { const t = T(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+  else if (n.nodeType === 1) {
+    for (const a of ['title', 'aria-label', 'placeholder']) { const v = n.getAttribute(a); if (v) { const t = T(v); if (t !== v) n.setAttribute(a, t); } }
+    for (const c of n.childNodes) i18nNode(c);
+  }
+}
+function i18nInit() {
+  document.documentElement.lang = LANG;
+  const hl = document.getElementById('helpList'); if (hl) hl.innerHTML = HELP[LANG];
+  if (LANG === 'es') return;
+  document.title = T(document.title); i18nNode(document.body);
+  new MutationObserver(ms => { for (const m of ms) {
+    if (m.type === 'characterData') i18nNode(m.target);
+    else if (m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName), t = v && T(v); if (t && t !== v) m.target.setAttribute(m.attributeName, t); }
+    else for (const n of m.addedNodes) i18nNode(n);
+  } }).observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['title', 'aria-label', 'placeholder']});
+}
+function buildLangList() {
+  const box = $('#langList'); if (!box) return;
+  const names = {en:'English', es:'Español', fr:'Français'};
+  box.replaceChildren(...LANGS.map(l => h('button', {class:l === LANG ? 'on' : '', onclick:() => { try { localStorage.setItem('sunloop-lang', l); localStorage.setItem(KEY, JSON.stringify(serialize())); } catch (e) {} location.reload(); }}, names[l])));
+}
+
 function h(tag, props, ...kids) {
   const e = document.createElement(tag);
   if (props) for (const k in props) {
@@ -627,9 +676,9 @@ function h(tag, props, ...kids) {
     else if (k === 'style') e.style.cssText = v;
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else if (v === true) e.setAttribute(k, '');
-    else if (v !== false && v != null) e.setAttribute(k, v);
+    else if (v !== false && v != null) e.setAttribute(k, (k === 'title' || k === 'aria-label' || k === 'placeholder') ? T(v) : v);
   }
-  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(typeof c === 'string' ? T(c) : c));
   return e;
 }
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -718,11 +767,11 @@ function devicesChanged() {
   padDetect();
   const i = [...midi.inputs.values()].filter(x => x.state === 'connected').length;
   const o = [...midi.outputs.values()].filter(x => x.state === 'connected').length;
-  setStatus('MIDI listo · ' + i + (i === 1 ? ' entrada' : ' entradas') + ' · ' + o + (o === 1 ? ' salida' : ' salidas') + (i + o === 0 ? ' — conecta tus aparatos por USB/MIDI' : ''));
+  setStatus(T('MIDI listo · {0} · {1}{2}', nIn(i), nOut(o), i + o === 0 ? T(' — conecta tus aparatos por USB/MIDI') : ''));
   renderEditor(); updateRows(); if ($('#dlg').open) renderSettings(); save();
 }
 let stT = 0;
-function setStatus(t, warn) { const s = $('#status'); s.textContent = t; s.className = warn ? 'warn' : ''; clearTimeout(stT); if (t) stT = setTimeout(() => { s.textContent = ''; }, 9000); }
+function setStatus(t, warn) { const s = $('#status'); s.textContent = T(t); s.className = warn ? 'warn' : ''; clearTimeout(stT); if (t) stT = setTimeout(() => { s.textContent = ''; }, 9000); }
 
 function onMsg(e) {
   const d = e.data, s = d[0], dev = e.target.name;
@@ -971,7 +1020,7 @@ function applyLoop(bars, wrap) {
 function closeLoop(p) {
   const bars = clamp(Math.round(p / BAR), 1, 64);
   applyLoop(bars, true);
-  setStatus('Bucle cerrado: ' + bars + (bars === 1 ? ' compás' : ' compases') + '. Añade más con OVR, o cambia la longitud con − / + / ×2.');
+  setStatus(T('Bucle cerrado: {0}. Añade más con OVR, o cambia la longitud con − / + / ×2.', nBars(bars)));
 }
 // "Fin de bucle" (modo libre): como un stop de longitud, pero sin parar nada. El compás actual pasa a ser el último.
 function markLoopEnd() {
@@ -980,7 +1029,7 @@ function markLoopEnd() {
   if (!E.playing || p < 0) { setStatus('Marca el fin del bucle mientras grabas o reproduces: el compás en el que estés será el último.', true); return; }
   const bars = Math.floor(p / BAR) + 1;
   applyLoop(bars, false);
-  setStatus('Fin de bucle marcado: ' + bars + (bars === 1 ? ' compás' : ' compases') + '. Sigue grabando y sonando; el bucle vuelve al principio al acabar este compás.');
+  setStatus(T('Fin de bucle marcado: {0}. Sigue grabando y sonando; el bucle vuelve al principio al acabar este compás.', nBars(bars)));
 }
 function setBars(n) { applyLoop(clamp(n, 1, 64), false); }   // no borra nada: lo que queda fuera simplemente no suena
 function doubleLoop() {
@@ -996,7 +1045,7 @@ function doubleLoop() {
   E.bars *= 2; buildHeader(); save();
 }
 function resetFree() {
-  if (S.tracks.some(hasData) && !confirm('Esto vacía todas las pistas y vuelve a la longitud libre. ¿Continuar?')) return;
+  if (S.tracks.some(hasData) && !confirm(T('Esto vacía todas las pistas y vuelve a la longitud libre. ¿Continuar?'))) return;
   stopTransport(); for (const tr of S.tracks) clearData(tr);
   E.free = true; buildHeader(); renderEditor(); save();
 }
@@ -1095,14 +1144,14 @@ function loadSaved() { try { const j = JSON.parse(localStorage.getItem(KEY)); if
 /* =====================  INTERFAZ: CABECERA  ===================== */
 function buildHeader() {
   const bars = $('#bars'), end = $('#endslot'); bars.replaceChildren(); end.replaceChildren();
-  $('#loopSum').textContent = E.free ? 'Libre' : E.bars + (E.bars === 1 ? ' compás' : ' compases');
+  $('#loopSum').textContent = E.free ? T('Libre') : nBars(E.bars);
   if (E.free) {
     bars.append(h('button', {class:'on', title:'Sin límite: grabas lo que quieras y al volver a pulsar REC el bucle se ajusta a los compases tocados'}, 'Libre'),
-      ...[1,2,4,8].map(b => h('button', {title:'Fijar el bucle en ' + b + (b === 1 ? ' compás' : ' compases'), onclick:() => applyLoop(b, true)}, b + (b === 1 ? ' compás' : ' compases'))));
+      ...[1,2,4,8].map(b => h('button', {title:T('Fijar el bucle en {0}', nBars(b)), onclick:() => applyLoop(b, true)}, nBars(b))));
     end.append(h('button', {class:'endbtn', id:'endbtn', title:'Marca el compás actual como el último del bucle. No para la grabación ni la reproducción. (tecla E)', onclick:markLoopEnd}, 'Fin de bucle'));
   } else {
     bars.append(h('button', {onclick:() => setBars(E.bars - 1), title:'Un compás menos (no borra nada)'}, '−'),
-      h('b', {style:'min-width:84px;text-align:center'}, E.bars + (E.bars === 1 ? ' compás' : ' compases')),
+      h('b', {style:'min-width:84px;text-align:center'}, nBars(E.bars)),
       h('button', {onclick:() => setBars(E.bars + 1), title:'Añadir un compás vacío al final'}, '+'),
       h('button', {onclick:doubleLoop, title:'Doblar la longitud copiando lo grabado (luego varía la 2.ª mitad con OVR)'}, '×2'),
       h('button', {onclick:resetFree, title:'Vaciar todo y volver a longitud libre'}, 'Libre'));
@@ -1128,7 +1177,7 @@ function bindHeader() {
   $('#metro').onchange = e => { E.metro = e.target.checked; ensureAudio(); save(); };
   $('#countin').onchange = e => { E.countIn = e.target.checked; save(); };
   $('#btnDev').onclick = () => { renderSettings(); $('#dlg').showModal(); };
-  $('#pNew').onclick = () => { if (confirm('¿Borrar todo el proyecto actual y empezar de cero?')) { stopTransport(); const c = E.clockOut, e = E.extIn, x = E.ext; initTracks(); E.free = true; E.clockOut = c; E.extIn = e; E.ext = x; fillDefaults2(); buildHeader(); renderAll(); save(); } };
+  $('#pNew').onclick = () => { if (confirm(T('¿Borrar todo el proyecto actual y empezar de cero?'))) { stopTransport(); const c = E.clockOut, e = E.extIn, x = E.ext; initTracks(); E.free = true; E.clockOut = c; E.extIn = e; E.ext = x; fillDefaults2(); buildHeader(); renderAll(); save(); } };
   $('#pExp').onclick = () => {
     const a = h('a', {href:URL.createObjectURL(new Blob([JSON.stringify(serialize(), null, 1)], {type:'application/json'})), download:'looper-midi-proyecto.json'});
     document.body.append(a); a.click(); a.remove();
@@ -1137,7 +1186,7 @@ function bindHeader() {
   $('#file').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     f.text().then(t => { const j = JSON.parse(t); if (!j.tracks) throw 0; stopTransport(); applyProject(j); fillDefaults2(); buildHeader(); renderAll(); save(); })
-      .catch(() => alert('Ese archivo no parece un proyecto de Looper MIDI.'));
+      .catch(() => alert(T('Ese archivo no parece un proyecto de Looper MIDI.')));
     e.target.value = '';
   };
   $('#pPanic').onclick = () => { panic(); };
@@ -1183,7 +1232,7 @@ function updateRows() {
     r.ab.style.display = (tr.kind === 'notes' && tr.arp.on) ? '' : 'none'; r.ab.title = 'Arpegiador activado: los acordes se convierten en secuencia';
     const armed = rt.rec && (!E.playing || posAt(performance.now()) < 0);
     r.tag.className = 'tag ' + (armed ? 'arm' : rt.rec === 'rec' ? 'rec' : rt.rec === 'ovr' ? 'ovr' : '');
-    r.tag.textContent = armed ? 'preparado' : rt.rec === 'rec' ? 'grabando' : rt.rec === 'ovr' ? 'superponiendo' : (i + 1) + ' · ' + (tr.kind === 'steps' ? 'pasos' : (tr.arp.on ? 'notas + arp' : 'notas')) + ' · Ch ' + tr.outCh;
+    r.tag.textContent = armed ? T('preparado') : rt.rec === 'rec' ? T('grabando') : rt.rec === 'ovr' ? T('superponiendo') : (i + 1) + ' · ' + T(tr.kind === 'steps' ? 'pasos' : (tr.arp.on ? 'notas + arp' : 'notas')) + ' · Ch ' + tr.outCh;
   });
 }
 function selectTrack(i) { if (S.sel === i && $('#editor').firstChild) { updateRows(); return; } S.sel = i; updateRows(); renderEditor(); save(); }
@@ -1205,7 +1254,7 @@ function select(opts, cur, cb) {
   opts.forEach(([v, t]) => { const o = h('option', {value:v}, t); if (String(v) === String(cur)) o.selected = true; s.append(o); });
   return s;
 }
-function chChoices(omni) { const o = omni ? [[0, 'Todos los canales']] : []; for (let c = 1; c <= 16; c++) o.push([c, 'Canal ' + c]); return o; }
+function chChoices(omni) { const o = omni ? [[0, T('Todos los canales')]] : []; for (let c = 1; c <= 16; c++) o.push([c, T('Canal {0}', c)]); return o; }
 function chips(items, get, set, extraClass) {
   const box = h('div', {class:'chips ' + (extraClass || '')});
   const draw = () => box.replaceChildren(...items.map(([v, t]) => h('button', {class:String(get()) === String(v) ? 'on' : '', onclick:() => { set(v); draw(); }}, t)));
@@ -1372,7 +1421,7 @@ function padMsg(d, e) {
   const type = d[0] & 0xF0;
   if (type !== 0x90 && type !== 0x80) return;
   const on = type === 0x90 && d[2] > 0, note = d[1];
-  PC.last = 'nota ' + note + (on ? ' (vel ' + d[2] + ')' : ' soltada');
+  PC.last = on ? T('nota {0} (vel {1})', note, d[2]) : T('nota {0} soltada', note);
   const el = $('#padLast'); if (el) el.textContent = PC.last;
   if (PC.calStep >= 0) { if (on) padCal(note); return; }
   if (!PC.on) return;
@@ -1389,7 +1438,7 @@ function padMsg(d, e) {
     } else { const o = PC.down[i]; if (o) { delete PC.down[i]; handleInput(o.tr, 0x80, [0x80, o.n, 0], ts); } }
     return;
   }
-  if (!on) { if (r === 1 && c === 7 && PC.hold[i] && now - PC.hold[i] > 800) { const tr = S.tracks[S.sel]; pushUndo(tr); clearData(tr); renderEditor(); updateRows(); save(); setStatus('Pista ' + (S.sel + 1) + ' vaciada'); } delete PC.hold[i]; return; }
+  if (!on) { if (r === 1 && c === 7 && PC.hold[i] && now - PC.hold[i] > 800) { const tr = S.tracks[S.sel]; pushUndo(tr); clearData(tr); renderEditor(); updateRows(); save(); setStatus(T('Pista {0} vaciada', S.sel + 1)); } delete PC.hold[i]; return; }
   PC.hit[i] = now; PC.hold[i] = now;
   const tr = S.tracks[S.sel];
   if (r === 0) pressRec(c, S.tracks[c].ovr ? 'ovr' : 'rec');
@@ -1410,10 +1459,10 @@ function padCal(note) {
   const [bl, br, tl] = PC.calTmp, cs = (br - bl) / 7, rs = (tl - bl) / 7;
   PC.calStep = -1; PC.calTmp = [];
   if (!Number.isInteger(cs) || !Number.isInteger(rs) || !cs || !rs) { setStatus('Calibración no válida: pulsa abajo-izquierda, abajo-derecha y arriba-izquierda (esquinas de la rejilla 8×8).', true); }
-  else { PC.cal = {base:bl, cs, rs}; padRemap(); padSave(); PC.led.fill(-1); setStatus('Pads calibrados: abajo-izquierda = nota ' + bl); }
+  else { PC.cal = {base:bl, cs, rs}; padRemap(); padSave(); PC.led.fill(-1); setStatus(T('Pads calibrados: abajo-izquierda = nota {0}', bl)); }
   if ($('#dlg').open) renderSettings();
 }
-function padCalMsg() { const t = ['abajo a la izquierda', 'abajo a la derecha', 'arriba a la izquierda'][PC.calStep]; setStatus('Calibración: pulsa el pad de ' + t); if ($('#dlg').open) renderSettings(); }
+function padCalMsg() { const t = ['abajo a la izquierda', 'abajo a la derecha', 'arriba a la izquierda'][PC.calStep]; setStatus(T('Calibración: pulsa el pad de {0}', T(t))); if ($('#dlg').open) renderSettings(); }
 function padSend(i, v) {
   const o = PC.outName && getOut(PC.outName); if (!o) return;
   try { o.send(v ? [0x90 | (PC.ch - 1), padNote(i), v] : [0x80 | (PC.ch - 1), padNote(i), 0]); } catch (e) {}
@@ -1448,7 +1497,7 @@ function padTick(now) {
   for (let i = 0; i < 64; i++) if (full || PC.led[i] !== want[i]) { PC.led[i] = want[i]; padSend(i, want[i]); }
 }
 function padTest() {
-  let k = 0; const step = () => { if (k < 7) { PC.test = PC.pal[k]; setStatus('Prueba de LEDs: ' + PAL0[k][1] + ' (valor ' + PC.pal[k] + ')'); k++; setTimeout(step, 1100); } else { PC.test = 0; PC.led.fill(-1); } };
+  let k = 0; const step = () => { if (k < 7) { PC.test = PC.pal[k]; setStatus(T('Prueba de LEDs: {0} (valor {1})', T(PAL0[k][1]), PC.pal[k])); k++; setTimeout(step, 1100); } else { PC.test = 0; PC.led.fill(-1); } };
   step();
 }
 function padSection() {
@@ -1466,7 +1515,7 @@ function padSection() {
         h('div', {class:'fld'}, h('label', null, 'Valores de color (rojo, verde, azul, magenta, cian, amarillo, blanco)'),
           h('input', {type:'text', value:PC.pal.join(','), onchange:e => { const a = e.target.value.split(',').map(x => parseInt(x, 10)); if (a.length === 7 && a.every(x => x >= 0 && x < 128)) { PC.pal = a; PC.led.fill(-1); padSave(); } else e.target.value = PC.pal.join(','); }}))),
       h('div', {style:'display:flex;gap:8px;flex-wrap:wrap;align-items:center'},
-        h('button', {onclick:() => { PC.calStep = 0; PC.calTmp = []; padCalMsg(); }}, PC.calStep >= 0 ? 'Calibrando… pulsa el pad de ' + ['abajo a la izquierda', 'abajo a la derecha', 'arriba a la izquierda'][PC.calStep] : 'Calibrar pads'),
+        h('button', {onclick:() => { PC.calStep = 0; PC.calTmp = []; padCalMsg(); }}, PC.calStep >= 0 ? T('Calibrando… pulsa el pad de {0}', T(['abajo a la izquierda', 'abajo a la derecha', 'arriba a la izquierda'][PC.calStep])) : T('Calibrar pads')),
         h('button', {onclick:padTest}, 'Probar LEDs'),
         h('span', {class:'muted'}, 'Último mensaje: '), h('span', {id:'padLast', class:'muted'}, PC.last || '—'))),
     h('p', {class:'hint'}, 'Botones 1–8 de la derecha: elegir pista · Fila 1: REC de cada pista · Fila 2: play/stop, fin de bucle, OVR, deshacer, mute, solo, metrónomo, vaciar (mantén pulsado) · Fila 3: mute por pista · Fila 4: posición en el compás · Filas 5–8: pads para tocar la pista elegida (los carriles de la caja de ritmos, de abajo-izquierda hacia arriba) y grabarlos. Si los colores no coinciden, cambia los valores de color o el canal; si los pads no responden, calibra.')
@@ -1554,9 +1603,9 @@ function frame() {
   const playing = E.playing, pos = playing && p >= 0 ? mod(p, L) : -1;
   // texto de posición y barra de pulsos
   const posEl = $('#pos');
-  if (!playing) posEl.textContent = 'Parado';
-  else if (p < 0) posEl.textContent = 'Cuenta ' + (Math.floor((p + BAR) / PPQ) + 1);
-  else posEl.textContent = (E.free ? 'Libre · ' : '') + 'Compás ' + (Math.floor(pos / BAR) + 1) + ' · ' + (Math.floor(mod(pos, BAR) / PPQ) + 1);
+  if (!playing) posEl.textContent = T('Parado');
+  else if (p < 0) posEl.textContent = T('Cuenta {0}', Math.floor((p + BAR) / PPQ) + 1);
+  else posEl.textContent = (E.free ? T('Libre · ') : '') + T('Compás {0} · {1}', Math.floor(pos / BAR) + 1, Math.floor(mod(pos, BAR) / PPQ) + 1);
   const bi = !playing ? -2 : (p < 0 ? -10 - Math.floor((p + BAR) / PPQ) : (beatsN === 4 ? Math.floor(mod(pos, BAR) / PPQ) : Math.floor(pos / PPQ) % beatsN));
   if (bi !== beatIdx) {
     beatIdx = bi; const bt = $('#beats').children;
@@ -1672,7 +1721,7 @@ function drawOrbit(p, pos, now) {
   } else {
     ctx.fillStyle = '#e9ecf4'; ctx.font = '800 ' + (w * 0.11) + 'px system-ui'; ctx.fillText(String(E.bpm), cx, cy - w * 0.02);
     ctx.fillStyle = '#8b93a7'; ctx.font = '600 ' + (w * 0.034) + 'px system-ui';
-    ctx.fillText(playing && pos >= 0 ? (E.free ? 'LIBRE · ' : '') + 'COMPÁS ' + (Math.floor(pos / BAR) + 1) + ' · ' + (Math.floor(mod(pos, BAR) / PPQ) + 1) : 'BPM · PARADO', cx, cy + w * 0.06);
+    ctx.fillText(playing && pos >= 0 ? (E.free ? T('LIBRE · ') : '') + T('COMPÁS {0} · {1}', Math.floor(pos / BAR) + 1, Math.floor(mod(pos, BAR) / PPQ) + 1) : T('BPM · PARADO'), cx, cy + w * 0.06);
   }
 }
 function drawKeys(now) {
@@ -1709,7 +1758,8 @@ function drawKeys(now) {
 const CC_NAMES = {0:'Banco',1:'Modulación',2:'Aliento',4:'Pedal',5:'Portamento',7:'Volumen',10:'Pan',11:'Expresión',64:'Sustain',65:'Portamento on/off',66:'Sostenuto',67:'Soft',
   71:'Resonancia',72:'Release',73:'Attack',74:'Cutoff',75:'Decay',91:'Reverb',93:'Chorus',120:'Sound off',123:'Notes off'};
 const ccKey = c => c.s === 0xB0 ? 'cc' + c.a : c.s === 0xE0 ? 'pb' : c.s === 0xD0 ? 'cp' : c.s === 0xA0 ? 'pa' + c.a : 'pc';
-const ccLabel = k => k === 'pb' ? 'Pitch bend' : k === 'cp' ? 'Presión canal' : k === 'pc' ? 'Program' : k.startsWith('pa') ? 'Presión ' + noteName(+k.slice(2))
+const ccLabel = k => T(ccLabelEs(k));
+const ccLabelEs = k => k === 'pb' ? 'Pitch bend' : k === 'cp' ? 'Presión canal' : k === 'pc' ? 'Program' : k.startsWith('pa') ? 'Presión ' + noteName(+k.slice(2))
   : 'CC' + k.slice(2) + (CC_NAMES[+k.slice(2)] ? ' · ' + CC_NAMES[+k.slice(2)] : '');
 const ccVal = c => c.s === 0xE0 ? ((c.b << 7) | c.a) / 16383 : c.s === 0xD0 ? c.a / 127 : c.b / 127;   // 0..1
 function ccMake(key, t, v) {
@@ -1898,7 +1948,7 @@ function drawRFLane(pos) {
       ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
       ctx.lineTo(rfX(Math.min(L, E.free ? L : E.bars * BAR)), hh); ctx.lineTo(rfX(evs[0].t), hh); ctx.closePath(); ctx.globalAlpha = 0.14; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1;
       if (evs.length < 800) { ctx.fillStyle = color; for (const c of evs) { const x = rfX(c.t); if (x < RF_KEYW - 4 || x > w + 4) continue; ctx.beginPath(); ctx.arc(x, yOf(c), 2.5, 0, TAU); ctx.fill(); } }
-    } else { ctx.fillStyle = '#5b6584'; ctx.font = '12px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('Sin datos: dibuja aquí con el ratón (clic derecho o Mayús = borrar) o graba moviendo tu mando', RF_KEYW + 12, hh / 2); }
+    } else { ctx.fillStyle = '#5b6584'; ctx.font = '12px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(T('Sin datos: dibuja aquí con el ratón (clic derecho o Mayús = borrar) o graba moviendo tu mando'), RF_KEYW + 12, hh / 2); }
   }
   if (pos >= 0) { const x = rfX(pos); ctx.fillStyle = '#fff'; ctx.fillRect(x - 1, 0, 2, hh); }
   ctx.restore();
@@ -2141,7 +2191,7 @@ function init() {
   const th0 = loadTheme(); document.documentElement.dataset.theme = th0; THEMES[th0].colors.forEach((c, i) => { COLORS[i] = c; }); theme = th0; TH.inset = THEMES[th0].inset; TH.tick = THEMES[th0].tick; TH.tickBig = THEMES[th0].tickBig;
   initTracks();
   loadSaved();
-  bindHeader(); bindRF(); buildHeader(); renderAll(); buildThemeList(); initBrand();
+  i18nInit(); bindHeader(); bindRF(); buildHeader(); renderAll(); buildThemeList(); buildLangList(); initBrand();
   $('#vA').onclick = () => applyView('a', true); $('#vC').onclick = () => applyView('c', true); applyView(loadView(), false);
   document.addEventListener('click', e => document.querySelectorAll('details.menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
   $('#orbit').addEventListener('pointerdown', e => {
