@@ -6,9 +6,9 @@
 Record with your keyboard, play your pads and drive your drum machines and synths, all in one loop.</p>
 
 <p align="center">
-<a href="https://github.com/ofafian/sunloop/releases/download/v1.0.0/Sunloop.Setup.1.0.0.exe"><b>⬇ Download: Windows installer</b></a> ·
-<a href="https://github.com/ofafian/sunloop/releases/download/v1.0.0/Sunloop.1.0.0.exe">Windows portable</a> ·
-<a href="https://github.com/ofafian/sunloop/releases/download/v1.0.0/Sunloop-1.0.0-universal.dmg"><b>⬇ Mac (.dmg)</b></a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.1.0/Sunloop.Setup.1.1.0.exe"><b>⬇ Download: Windows installer</b></a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.1.0/Sunloop.1.1.0.exe">Windows portable</a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.1.0/Sunloop-1.1.0-universal.dmg"><b>⬇ Mac (.dmg)</b></a> ·
 <a href="https://github.com/ofafian/sunloop/releases/latest">All versions</a>
 </p>
 
