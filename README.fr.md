@@ -5,6 +5,13 @@
 <p align="center"><b>Looper, séquenceur et arpégiateur MIDI multi-appareils</b><br>
 Enregistrez avec votre clavier, jouez sur vos pads et pilotez vos boîtes à rythmes et synthés, le tout dans une boucle.</p>
 
+<p align="center">
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.0.0/Sunloop.Setup.1.0.0.exe"><b>⬇ Télécharger: Windows (installateur)</b></a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.0.0/Sunloop.1.0.0.exe">Windows (portable)</a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.0.0/Sunloop-1.0.0-universal.dmg"><b>⬇ Mac (.dmg)</b></a> ·
+<a href="https://github.com/ofafian/sunloop/releases/latest">Toutes les versions</a>
+</p>
+
 ![Sunloop](docs/img/fr/01-estudio.png)
 
 ## Qu'est-ce que c'est
