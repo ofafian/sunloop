@@ -24,7 +24,7 @@ Sunloop est une application de bureau (Windows et Mac) pour faire de la musique 
 - **Arpégiateur** avec les motifs classiques des synthés des années 80.
 - **Boucle libre** : enregistrez sans décider du nombre de mesures puis appuyez sur « Fin de boucle » pour fixer la longueur sans rien arrêter.
 - **Notes polyphoniques** et **contrôleurs (CC)** enregistrés et sauvegardés.
-- **Contrôleur à pads** : prise en charge du midiplus SmartPAD, avec une couleur par piste.
+- **Contrôleurs à pads** : plusieurs à la fois — midiplus SmartPAD, Novation Launchpad (Mini/X/Pro MK3), Akai APC mini (MK1/MK2), pads du MPK mini et tout pad générique 8×8, avec une couleur par piste.
 - Tout est sauvegardé automatiquement sur votre ordinateur.
 
 ## Installer
@@ -89,9 +89,19 @@ Il y a cinq styles visuels (Classique, Néon, Glace, Ambre et Carbone). Changez-
 
 ![Styles](docs/img/fr/09-temas.png)
 
-## Utiliser un midiplus SmartPAD comme contrôleur
+## Utiliser des pads comme contrôleur
 
-Sunloop reconnaît le SmartPAD par son nom et allume chaque pad avec la **couleur de sa piste**.
+Sunloop reconnaît ces contrôleurs par leur nom — vous pouvez en brancher plusieurs à la fois — et allume chaque pad avec la **couleur de sa piste** :
+
+| Pad | Remarques |
+|---|---|
+| **midiplus SmartPAD** | Boutons 1–8 à droite (canal 16) pour choisir la piste. |
+| **Novation Launchpad** (Mini / X / Pro MK3) | Sunloop le met tout seul en mode Programmeur. Colonne de droite = choix de la piste. Les anciens MK1/MK2 ne sont pas pris en charge. |
+| **Akai APC mini** (MK1 / MK2) | Boutons de scène = choix de la piste. Les LED du MK1 sont seulement vertes/rouges/jaunes : les couleurs sont approchées. |
+| **Akai MPK mini** (8 pads) | Ses pads jouent la piste choisie ; le clavier et les molettes fonctionnent normalement. |
+| **Générique 8×8** | À ajouter à la main dans **MIDI → Contrôleurs de pads**, puis à calibrer. |
+
+La répartition ci-dessous est la même sur tous les contrôleurs à grille.
 
 ![Carte du SmartPAD](docs/img/fr/10-smartpad.png)
 
@@ -102,7 +112,7 @@ Sunloop reconnaît le SmartPAD par son nom et allume chaque pad avec la **couleu
 - **Rangée 4 :** position dans la mesure.
 - **Rangées 5–8 :** 32 pads pour jouer la piste choisie. Sur une piste de pas, chaque pad est une voie de la boîte à rythmes ; si la piste est en REC, c'est enregistré.
 
-Dans **MIDI → Contrôleur de pads**, vous pouvez calibrer les pads, changer le canal des LED et les valeurs de couleur, et tester les LED.
+Dans **MIDI → Contrôleurs de pads**, vous pouvez ajouter ou retirer des pads, les calibrer les pads, changer le canal des LED et les valeurs de couleur, et tester les LED.
 
 ## Raccourcis clavier
 
@@ -119,7 +129,7 @@ Dans **MIDI → Contrôleur de pads**, vous pouvez calibrer les pads, changer le
 
 **Quand je joue un accord, seule une séquence est enregistrée.** L'arpégiateur est activé sur cette piste (étiquette **ARP**). Désactivez-le dans l'onglet Arpégiateur.
 
-**Le SmartPAD ne répond pas ou les couleurs ne correspondent pas.** Ouvrez **MIDI → Contrôleur de pads**, appuyez sur **Calibrer les pads** et touchez les trois coins demandés. Ajustez les valeurs de couleur si besoin.
+**Le SmartPAD ne répond pas ou les couleurs ne correspondent pas.** Ouvrez **MIDI → Contrôleurs de pads**, appuyez sur **Calibrer les pads** et touchez les trois coins demandés. Ajustez les valeurs de couleur si besoin.
 
 **Où mon travail est-il sauvegardé ?** Sur votre ordinateur, dans l'application elle-même, automatiquement. Vous pouvez exporter et importer des projets depuis le menu **⋯**.
 
