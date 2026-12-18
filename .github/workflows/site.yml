@@ -1,0 +1,24 @@
+name: Build site zip
+# Zip for Netlify (site/ + web app at /app/). No release needed: run it manually or let it run when the site or the app change.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version for the download links (default: package.json)'
+        required: false
+  push:
+    branches: [main]
+    paths: ['site/**', 'index.html', 'scripts/build-site.sh', 'package.json']
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - id: b
+        run: echo "zip=$(scripts/build-site.sh "${{ github.event.inputs.version }}")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sunloop-site
+          path: ${{ steps.b.outputs.zip }}
