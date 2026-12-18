@@ -59,3 +59,27 @@ jobs:
 
             English is the default language; switch to Français or Español in the ⋯ menu.
           files: release/*
+
+  site:
+    # Sales-site zip for Netlify: site/ + the web app at /app/, with this release's version in the download links.
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - id: ver
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          echo "zip=$(scripts/build-site.sh "$V")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sunloop-site
+          path: ${{ steps.ver.outputs.zip }}
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          files: ${{ steps.ver.outputs.zip }}
