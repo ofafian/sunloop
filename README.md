@@ -48,7 +48,7 @@ Pulsa el círculo rojo de una pista y toca. Se graba de forma continua y el bucl
 - **Reemplazar / Superponer** (abajo a la derecha): la grabación borra lo que había o se añade encima. La etiqueta **REC** u **OVR** de cada pista te recuerda el modo.
 - **Bucle libre**: empieza a grabar sin elegir compases. Cuando termines una vuelta, pulsa **Fin de bucle** (o la tecla **E**) y el compás actual pasa a ser el último, sin parar la grabación ni la reproducción.
 - **Compases fijos**: elige 1, 2, 4 u 8 compases en el menú de longitud, o ajústalos con −, +, ×2.
-- **Cuantización**: en **Grabación** eliges la rejilla (1/4, 1/8, 1/16…) o la dejas libre y cuantizas después desde el editor.
+- **Cuantización**: en **Grabación** eliges la rejilla (1/4, 1/8, 1/16, tresillos, 1/32) o la dejas libre y cuantizas después desde el editor.
 
 ### 4. Edita las notas
 Cada pista de notas tiene un piano roll para dibujar, mover y borrar notas, con zoom y edición de velocidad y CC.
@@ -65,7 +65,7 @@ Las pistas de **pasos** funcionan como una caja de ritmos de 16 o 32 pasos con v
 ![Pasos](docs/img/03-pasos.png)
 
 ### 6. Arpegiador
-En la pestaña **Arpegiador** de una pista de notas hay estilos clásicos y patrones, con tempo, octavas y puerta ajustables. Con el arpegiador activo (etiqueta **ARP** en la pista), lo que tocas se arpegia y eso es lo que se graba. Para grabar acordes tal cual, déjalo apagado.
+En la pestaña **Arpegiador** de una pista de notas hay estilos inspirados en sintetizadores de los 80 (Juno-60, Jupiter-8, SH-101…) y varios patrones (subir, bajar, sube-baja, aleatorio, orden tocado…), con velocidad, octavas, duración y swing ajustables. Con el arpegiador activo (etiqueta **ARP** en la pista), lo que tocas se arpegia y eso es lo que se graba. Para grabar acordes tal cual, déjalo apagado.
 
 ![Arpegiador](docs/img/04-arpegiador.png)
 
