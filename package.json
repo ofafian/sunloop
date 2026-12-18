@@ -1,0 +1,27 @@
+{
+  "name": "sunloop",
+  "productName": "Sunloop",
+  "version": "1.0.0",
+  "description": "Looper, secuenciador y arpegiador MIDI multidispositivo",
+  "main": "main.js",
+  "author": "Sunloop",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sunloop.app",
+    "productName": "Sunloop",
+    "files": ["main.js", "index.html", "build/icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "icon": "build/icon.icns", "category": "public.app-category.music", "target": [{ "target": "dmg", "arch": ["universal"] }] }
+  }
+}
