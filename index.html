@@ -47,6 +47,10 @@ details.menu .pop{position:absolute;right:0;top:44px;background:var(--panel);bor
 #beats .bt.now{background:var(--acc)}
 #beats .bt.ci{background:var(--ovr)}
 #status{padding:6px 14px;font-size:13px;color:var(--mut)}
+.updbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 14px;background:var(--acc);color:var(--ink);font-size:14px;font-weight:600}
+.updbar[hidden]{display:none}
+.updbar button{min-height:30px;padding:3px 12px;background:var(--ink);color:#fff;border:0;font-weight:700}
+.updbar button.x{background:transparent;color:inherit;font-size:18px;padding:0 8px;margin-left:auto}
 #status.warn{color:#ffb347}
 
 /* ---- disposición ---- */
@@ -533,6 +537,7 @@ html[data-theme] #tracks .row .nm input:focus{background:var(--panel2)}
       <div class="muted">Idioma</div>
       <div class="langs" id="langList"></div>
       <hr>
+      <label class="chk" id="updOpt" hidden><input type="checkbox" id="updChk"> Buscar actualizaciones al iniciar</label>
       <button id="pNew">Nuevo proyecto</button>
       <button id="pExp">Exportar (.json)</button>
       <button id="pImp">Importar…</button>
@@ -541,6 +546,7 @@ html[data-theme] #tracks .row .nm input:focus{background:var(--panel2)}
   </details>
   <input type="file" id="file" accept="application/json" hidden>
 </header>
+<div id="updBar" class="updbar" role="status" hidden></div>
 <div id="beats"></div>
 <div class="sub"><div id="status"></div>
 </div>
@@ -626,6 +632,7 @@ const I18N = {"Acercar en horizontal (tiempo)": ["Zoom in horizontally (time)", 
 Object.assign(I18N, {"Vuelve al tiempo exacto con el que tocaste cada nota": ["Go back to the exact timing you played each note with", "Revient au timing exact avec lequel vous avez joué chaque note"]});
 Object.assign(I18N, {"Controladores de pads": ["Pad controllers", "Contrôleurs de pads"], "Añadir pad": ["Add pad", "Ajouter un pad"], "Quitar": ["Remove", "Retirer"], "No hay pads configurados. Conecta uno y se detectará solo, o añádelo a mano.": ["No pads configured. Plug one in and it is detected automatically, or add it by hand.", "Aucun pad configuré. Branchez-en un et il sera détecté automatiquement, ou ajoutez-le à la main."], "Genérico 8×8 (calibrable)": ["Generic 8×8 (calibratable)", "Générique 8×8 (calibrable)"], "Akai MPK mini (8 pads)": ["Akai MPK mini (8 pads)", "Akai MPK mini (8 pads)"], "Launchpad (Mini/X/Pro MK3): Sunloop lo pone solo en modo programador. Columna derecha: elegir pista · mismo reparto de filas que el SmartPAD (REC, control, mute, posición, pads). Las versiones anteriores (MK1/MK2) no están soportadas.": ["Launchpad (Mini/X/Pro MK3): Sunloop switches it to Programmer mode by itself. Right column: choose the track · same row layout as the SmartPAD (REC, control, mute, position, pads). Older versions (MK1/MK2) are not supported.", "Launchpad (Mini/X/Pro MK3) : Sunloop le met tout seul en mode Programmeur. Colonne de droite : choisir la piste · même répartition des rangées que le SmartPAD (REC, contrôle, mute, position, pads). Les anciennes versions (MK1/MK2) ne sont pas prises en charge."], "APC mini (MK1): botones de escena de la derecha: elegir pista · mismo reparto de filas que el SmartPAD. Sus LEDs solo tienen verde, rojo y amarillo, así que los colores de pista se aproximan.": ["APC mini (MK1): scene buttons on the right: choose the track · same row layout as the SmartPAD. Its LEDs are only green, red and yellow, so track colours are approximated.", "APC mini (MK1) : boutons de scène à droite : choisir la piste · même répartition des rangées que le SmartPAD. Ses LED sont seulement vertes, rouges et jaunes ; les couleurs de piste sont donc approchées."], "APC mini MK2: botones de escena de la derecha: elegir pista · mismo reparto de filas que el SmartPAD. Canal de LEDs 7 = brillo máximo (1 = brillo bajo).": ["APC mini MK2: scene buttons on the right: choose the track · same row layout as the SmartPAD. LED channel 7 = full brightness (1 = low brightness).", "APC mini MK2 : boutons de scène à droite : choisir la piste · même répartition des rangées que le SmartPAD. Canal LED 7 = luminosité maximale (1 = faible)."], "MPK mini y similares: sus 8 pads tocan y graban la pista elegida (canal 10, notas 36–43). El teclado y las ruedas siguen funcionando como siempre. Si tu banco usa otras notas, calibra pulsando el primer pad (abajo a la izquierda).": ["MPK mini and similar: its 8 pads play and record the chosen track (channel 10, notes 36–43). The keys and wheels keep working as usual. If your bank uses other notes, calibrate by pressing the first pad (bottom-left).", "MPK mini et similaires : ses 8 pads jouent et enregistrent la piste choisie (canal 10, notes 36–43). Le clavier et les molettes fonctionnent comme d'habitude. Si votre banque utilise d'autres notes, calibrez en appuyant sur le premier pad (en bas à gauche)."], "Pad genérico: pulsa «Calibrar pads» y toca abajo-izquierda, abajo-derecha y arriba-izquierda de la rejilla 8×8. Si tiene LEDs, elige su salida y ajusta el canal y los valores de color; si no, deja la salida en «ninguno».": ["Generic pad: press “Calibrate pads” and hit bottom-left, bottom-right and top-left of the 8×8 grid. If it has LEDs, choose its output and set the channel and colour values; otherwise leave the output on “none”.", "Pad générique : appuyez sur « Calibrer les pads » puis touchez en bas à gauche, en bas à droite et en haut à gauche de la grille 8×8. S'il a des LED, choisissez sa sortie et réglez le canal et les valeurs de couleur ; sinon laissez la sortie sur « aucun »."]});
 Object.assign(I18N, {"Estos pads tocan y graban la pista elegida (los carriles de la caja de ritmos, de abajo-izquierda hacia arriba). El teclado, las ruedas y los potenciómetros siguen funcionando como siempre. Si tus pads envían otras notas, calibra pulsando el primer pad (abajo a la izquierda).": ["These pads play and record the chosen track (the drum machine lanes, from bottom-left upwards). The keys, wheels and knobs keep working as usual. If your pads send other notes, calibrate by pressing the first pad (bottom-left).", "Ces pads jouent et enregistrent la piste choisie (les voies de la boîte à rythmes, du bas à gauche vers le haut). Le clavier, les molettes et les potentiomètres fonctionnent comme d'habitude. Si vos pads envoient d'autres notes, calibrez en appuyant sur le premier pad (en bas à gauche)."], "Launchpad (Mini/X/Pro MK3): Sunloop lo pone solo en modo programador. Columna derecha: elegir pista · mismo reparto de filas que el SmartPAD (REC, control, mute, posición, pads).": ["Launchpad (Mini/X/Pro MK3): Sunloop switches it to Programmer mode by itself. Right column: choose the track · same row layout as the SmartPAD (REC, control, mute, position, pads).", "Launchpad (Mini/X/Pro MK3) : Sunloop le met tout seul en mode Programmeur. Colonne de droite : choisir la piste · même répartition des rangées que le SmartPAD (REC, contrôle, mute, position, pads)."], "Launchpad MK2: déjalo en la disposición Session (la de fábrica). Columna derecha: elegir pista · mismo reparto de filas que el SmartPAD.": ["Launchpad MK2: leave it in the Session layout (factory default). Right column: choose the track · same row layout as the SmartPAD.", "Launchpad MK2 : laissez-le en disposition Session (réglage d'usine). Colonne de droite : choisir la piste · même répartition des rangées que le SmartPAD."], "Launchpad original, S y Mini: botones de la derecha: elegir pista · mismo reparto de filas que el SmartPAD. Sus LEDs solo tienen rojo, verde y ámbar, así que los colores de pista se aproximan.": ["Original Launchpad, S and Mini: buttons on the right: choose the track · same row layout as the SmartPAD. Its LEDs are only red, green and amber, so track colours are approximated.", "Launchpad original, S et Mini : boutons de droite : choisir la piste · même répartition des rangées que le SmartPAD. Ses LED sont seulement rouges, vertes et ambre ; les couleurs de piste sont donc approchées."], "Ableton Push (1 y 2): sus 64 pads hacen de rejilla (filas 1–4 de control, filas 5–8 para tocar). Sin LEDs ni botones laterales: elige la pista en la pantalla de Sunloop. Usa el puerto «Live».": ["Ableton Push (1 and 2): its 64 pads act as the grid (rows 1–4 control, rows 5–8 to play). No LEDs or side buttons: choose the track on Sunloop's screen. Use the “Live” port.", "Ableton Push (1 et 2) : ses 64 pads servent de grille (rangées 1–4 contrôle, rangées 5–8 pour jouer). Pas de LED ni de boutons latéraux : choisissez la piste à l'écran de Sunloop. Utilisez le port « Live »."], "Genérico 16 pads (calibrable)": ["Generic 16 pads (calibratable)", "Générique 16 pads (calibrable)"]});
+Object.assign(I18N, {"Descargando la versión {0}…": ["Downloading version {0}…", "Téléchargement de la version {0}…"], "La versión {0} está lista.": ["Version {0} is ready.", "La version {0} est prête."], "Hay una versión nueva: {0}.": ["A new version is available: {0}.", "Une nouvelle version est disponible : {0}."], "Reiniciar y actualizar": ["Restart and update", "Redémarrer et mettre à jour"], "Descargar": ["Download", "Télécharger"], "Buscar actualizaciones al iniciar": ["Check for updates on start", "Rechercher les mises à jour au démarrage"]});
 const HELP = {"es": "<li>En cada pista elige <b>entrada</b> (de dónde graba) y <b>salida</b> (a qué aparato suena), cada una con su canal. Con <b>Aprender</b> solo tienes que tocar una nota.</li>\n<li>Pulsa <b>REC</b> para grabar de cero o <b>OVR</b> para añadir encima (overdub). Si el tempo está parado, arranca solo con una cuenta atrás.</li>\n<li><b>Sin decidir la longitud:</b> con “Libre” grabas lo que quieras; al pulsar otra vez REC/OVR el bucle se cierra solo con los compases que hayas tocado y empieza a repetirse. Después puedes alargarlo con <b>+</b>, <b>×2</b> (copia lo grabado) y seguir añadiendo con OVR.</li>\n<li><b>M</b> = silenciar, <b>S</b> = solo.</li>\n<li>Cada pista puede ser <b>Notas</b> (looper, con arpegiador opcional) o <b>Pasos</b> (secuenciador de cajas de ritmos y samplers).</li>\n<li>Todo se guarda solo en este navegador.</li>", "en": "<li>On each track choose an <b>input</b> (where it records from) and an <b>output</b> (which device it plays), each with its channel. With <b>Learn</b> you just play a note.</li>\n<li>Press <b>REC</b> to record from scratch or <b>OVR</b> to add on top (overdub). If the tempo is stopped, it starts by itself with a count-in.</li>\n<li><b>Without deciding the length:</b> with “Free” you record whatever you like; when you press REC/OVR again the loop closes by itself with the bars you played and starts repeating. Afterwards you can lengthen it with <b>+</b>, <b>×2</b> (copies what was recorded) and keep adding with OVR.</li>\n<li><b>M</b> = mute, <b>S</b> = solo.</li>\n<li>Each track can be <b>Notes</b> (looper, with optional arpeggiator) or <b>Steps</b> (step sequencer for drum machines and samplers).</li>\n<li>Everything is saved automatically on this computer.</li>", "fr": "<li>Sur chaque piste, choisissez une <b>entrée</b> (d’où elle enregistre) et une <b>sortie</b> (quel appareil elle joue), chacune avec son canal. Avec <b>Apprendre</b>, il suffit de jouer une note.</li>\n<li>Appuyez sur <b>REC</b> pour enregistrer de zéro ou sur <b>OVR</b> pour ajouter par-dessus (overdub). Si le tempo est à l’arrêt, il démarre tout seul avec un décompte.</li>\n<li><b>Sans décider de la longueur :</b> avec « Libre », vous enregistrez ce que vous voulez ; en rappuyant sur REC/OVR, la boucle se ferme toute seule avec les mesures jouées et se met à tourner. Ensuite, vous pouvez l’allonger avec <b>+</b>, <b>×2</b> (copie l’enregistrement) et continuer à ajouter avec OVR.</li>\n<li><b>M</b> = couper le son, <b>S</b> = solo.</li>\n<li>Chaque piste peut être <b>Notes</b> (looper, avec arpégiateur facultatif) ou <b>Pas</b> (séquenceur pour boîtes à rythmes et samplers).</li>\n<li>Tout est enregistré automatiquement sur cet ordinateur.</li>"};
 const PATS = [[/^Pista (\d+)$/, ['Track $1', 'Piste $1']], [/^Canal (\d+)$/, ['Channel $1', 'Canal $1']], [/^Presión (.+)$/, ['Pressure $1', 'Pression $1']]];
 function T(s, ...a) {
@@ -1645,6 +1652,29 @@ function renderSettings() {
     h('div', {style:'display:flex;justify-content:flex-end'}, h('button', {onclick:() => dlg.close()}, 'Cerrar')));
 }
 
+/* =====================  ACTUALIZACIONES (solo app de escritorio)  =====================
+   El proceso principal (main.js) comprueba la última versión en GitHub: en Windows con instalador se descarga y se instala sola;
+   en Mac y en la versión portátil solo avisa con un enlace. En el navegador no hace nada. */
+const UPDKEY = 'sunloop-updates';
+const updOn = () => { try { return localStorage.getItem(UPDKEY) !== '0'; } catch (e) { return true; } };
+function showUpd(s) {
+  const bar = $('#updBar'); if (!bar) return;
+  let kids;
+  if (s.state === 'downloading') kids = [h('span', null, T('Descargando la versión {0}…', s.version))];
+  else if (s.state === 'ready') kids = [h('span', null, T('La versión {0} está lista.', s.version)), h('button', {onclick:() => window.sunloopApp.installUpdate()}, 'Reiniciar y actualizar')];
+  else if (s.state === 'available') kids = [h('span', null, T('Hay una versión nueva: {0}.', s.version)), h('button', {onclick:() => window.sunloopApp.openExternal(s.url)}, 'Descargar')];
+  else return;
+  bar.replaceChildren(...kids, h('button', {class:'x', 'aria-label':'Cerrar', onclick:() => { bar.hidden = true; }}, '×'));
+  bar.hidden = false;
+}
+function initUpdates() {
+  const app = window.sunloopApp; if (!app) return;
+  const opt = $('#updOpt'), chk = $('#updChk');
+  if (opt && chk) { opt.hidden = false; chk.checked = updOn(); chk.addEventListener('change', () => { try { localStorage.setItem(UPDKEY, chk.checked ? '1' : '0'); } catch (e) {} if (chk.checked) app.checkUpdates(true); }); }
+  app.onUpdate(showUpd);
+  app.checkUpdates(updOn());
+}
+
 /* =====================  DIBUJO (cada frame)  ===================== */
 function fit(cv) {
   const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, hh = cv.clientHeight;
@@ -2296,6 +2326,7 @@ function init() {
     if (d <= rMax && i >= 0 && i < NTRACKS) selectTrack(i);
   });
   initMidi();
+  initUpdates();
   setInterval(scheduler, 25);
   requestAnimationFrame(frame);
   window.addEventListener('pagehide', () => { try { localStorage.setItem(KEY, JSON.stringify(serialize())); } catch (e) {} panic(); });

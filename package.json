@@ -18,10 +18,61 @@
   "build": {
     "appId": "com.sunloop.app",
     "productName": "Sunloop",
-    "files": ["main.js", "index.html", "build/icon.png"],
-    "directories": { "output": "dist", "buildResources": "build" },
-    "win": { "icon": "build/icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
-    "mac": { "icon": "build/icon.icns", "category": "public.app-category.music", "target": [{ "target": "dmg", "arch": ["universal"] }] }
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Sunloop.Setup.${version}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-universal.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "ofafian",
+      "repo": "sunloop"
+    },
+    "portable": {
+      "artifactName": "Sunloop.${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
   }
 }
