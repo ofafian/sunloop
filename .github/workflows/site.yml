@@ -17,8 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - id: b
-        run: echo "zip=$(scripts/build-site.sh "${{ github.event.inputs.version }}")" >> "$GITHUB_OUTPUT"
+        run: KEEP_DIR=1 scripts/build-site.sh "${{ github.event.inputs.version }}"
       - uses: actions/upload-artifact@v4
         with:
+          # The artifact download is itself a zip with index.html at its root: upload it to Netlify as is.
           name: sunloop-site
-          path: ${{ steps.b.outputs.zip }}
+          path: dist-site/
+          if-no-files-found: error
