@@ -1,2 +1,4 @@
 dist-site/
 sunloop-site-*.zip
+node_modules/
+dist/
