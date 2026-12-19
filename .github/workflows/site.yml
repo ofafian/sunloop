@@ -24,3 +24,10 @@ jobs:
           name: sunloop-site
           path: dist-site/
           if-no-files-found: error
+      - name: Deploy to Netlify (only if NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets are set)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then echo "Netlify secrets not set: skipping deploy"; exit 0; fi
+          npx --yes netlify-cli@latest deploy --dir=dist-site --prod --no-build

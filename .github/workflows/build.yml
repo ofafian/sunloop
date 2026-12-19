@@ -79,6 +79,13 @@ jobs:
         with:
           name: sunloop-site
           path: dist-site/
+      - name: Deploy to Netlify (only if NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID secrets are set)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then echo "Netlify secrets not set: skipping deploy"; exit 0; fi
+          npx --yes netlify-cli@latest deploy --dir=dist-site --prod --no-build
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.v }}
