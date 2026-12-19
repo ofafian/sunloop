@@ -45,6 +45,7 @@ ipcMain.handle('updates:check', async (_e, enabled) => {
   if (autoUpdater) { try { await autoUpdater.checkForUpdates(); } catch (e) { manualCheck(); } }
   else manualCheck();
 });
+ipcMain.on('app:version', e => { e.returnValue = app.getVersion(); });
 ipcMain.on('updates:install', () => { if (autoUpdater) autoUpdater.quitAndInstall(true, true); });
 ipcMain.on('updates:open', (_e, url) => { if (typeof url === 'string' && url.startsWith(RELEASES_URL)) shell.openExternal(url); });
 
