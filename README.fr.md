@@ -6,9 +6,9 @@
 Enregistrez avec votre clavier, jouez sur vos pads et pilotez vos boîtes à rythmes et synthés, le tout dans une boucle.</p>
 
 <p align="center">
-<a href="https://github.com/ofafian/sunloop/releases/download/v1.2.0/Sunloop.Setup.1.2.0.exe"><b>⬇ Télécharger: Windows (installateur)</b></a> ·
-<a href="https://github.com/ofafian/sunloop/releases/download/v1.2.0/Sunloop.1.2.0.exe">Windows (portable)</a> ·
-<a href="https://github.com/ofafian/sunloop/releases/download/v1.2.0/Sunloop-1.2.0-universal.dmg"><b>⬇ Mac (.dmg)</b></a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.2.1/Sunloop.Setup.1.2.1.exe"><b>⬇ Télécharger: Windows (installateur)</b></a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.2.1/Sunloop.1.2.1.exe">Windows (portable)</a> ·
+<a href="https://github.com/ofafian/sunloop/releases/download/v1.2.1/Sunloop-1.2.1-universal.dmg"><b>⬇ Mac (.dmg)</b></a> ·
 <a href="https://github.com/ofafian/sunloop/releases/latest">Toutes les versions</a>
 </p>
 
